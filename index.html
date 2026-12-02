@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Maquette de démonstration : ne pas référencer dans les moteurs de recherche -->
 <meta name="robots" content="noindex, nofollow">
-<title>Taxi Horizon Lyon — Taxi 24h/24 & transferts aéroport</title>
-<meta name="description" content="Taxi à Lyon et ses environs, 24h/24 et 7j/7. Transferts vers l'aéroport Lyon-Saint Exupéry et les gares à prix fixe. Réservation en ligne ou par téléphone.">
+<title>Taxi Horizon Lyon</title>
+<meta name="description" content="">
+<link rel="alternate" hreflang="fr" href="?lang=fr">
+<link rel="alternate" hreflang="nl" href="?lang=nl">
+<link rel="alternate" hreflang="en" href="?lang=en">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,6 +36,7 @@
   --f-body:"Manrope", "Segoe UI", sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;font-family:var(--f-body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -249,6 +253,15 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 
 .demo-badge{position:fixed;right:14px;bottom:14px;z-index:70;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 @media (max-width:760px){.demo-badge{bottom:auto;top:80px}}
+
+/* ---------- Sélecteur de langue ---------- */
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#fff;opacity:.7;font:700 13px var(--f-body);letter-spacing:.06em;min-width:40px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button:hover{opacity:1}
+.lang button[aria-pressed="true"]{background:var(--yellow);color:var(--ink);opacity:1}
+.lang button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (max-width:900px){.top .wrap{gap:10px}.logo{margin-right:auto}}
+@media (max-width:420px){.logo small{display:none}.lang button{min-width:34px}}
 </style>
 </head>
 <body>
@@ -264,17 +277,22 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Accueil">
+    <a class="logo" href="#" data-i18n-aria="a.home">
       <span class="lamp">TAXI</span>
-      <span><span data-cfg="nom">Horizon</span><small>Lyon &amp; agglomération</small></span>
+      <span><span data-cfg="nom"></span><small data-i18n="logo.sub"></small></span>
     </a>
-    <nav class="menu" aria-label="Navigation principale">
-      <a href="#services">Services</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#avis">Avis</a>
-      <a href="#faq">Questions</a>
-      <a href="#contact">Contact</a>
+    <nav class="menu" data-i18n-aria="a.nav">
+      <a href="#services" data-i18n="nav.services"></a>
+      <a href="#tarifs" data-i18n="nav.tarifs"></a>
+      <a href="#avis" data-i18n="nav.avis"></a>
+      <a href="#faq" data-i18n="nav.faq"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
     </nav>
+    <div class="lang" role="group" data-i18n-aria="a.lang">
+      <button type="button" data-lang="fr" lang="fr" title="Français">FR</button>
+      <button type="button" data-lang="nl" lang="nl" title="Nederlands">NL</button>
+      <button type="button" data-lang="en" lang="en" title="English">EN</button>
+    </div>
     <a class="btn btn-y" data-cfg-href="tel" href="#"><svg class="i"><use href="#i-phone"/></svg><span class="lbl" data-cfg="telAffiche"></span></a>
   </div>
 </header>
@@ -282,102 +300,102 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <main>
 <!-- ================= HERO + RÉSERVATION ================= -->
 <section class="hero" style="padding:0">
-  <div class="bg" role="img" aria-label="Enseigne lumineuse de taxi la nuit"></div>
+  <div class="bg" role="img" data-i18n-aria="alt.hero"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow">Taxi · Transferts aéroport &amp; gares</div>
-      <h1>Votre taxi à <span data-cfg="ville">Lyon</span>. <em>Chaque trajet, avec attention.</em></h1>
-      <p class="lead">D'un rendez-vous en ville à votre vol au départ de Saint-Exupéry : voyagez confortablement, avec un chauffeur attentif du départ jusqu'à l'arrivée.</p>
+      <div class="eyebrow" data-i18n="hero.eb"></div>
+      <h1 data-i18n="hero.h1"></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
       <div class="ctas">
-        <a class="btn btn-y" data-cfg-href="tel" href="#"><svg class="i"><use href="#i-phone"/></svg>Appeler un taxi</a>
-        <a class="btn btn-ghost" href="#reserver">Réserver en ligne</a>
+        <a class="btn btn-y" data-cfg-href="tel" href="#"><svg class="i"><use href="#i-phone"/></svg><span data-i18n="hero.call"></span></a>
+        <a class="btn btn-ghost" href="#reserver" data-i18n="hero.book"></a>
       </div>
       <div class="chips">
-        <span>24h/24 · 7j/7</span>
-        <span>Prix fixes aéroport &amp; gares</span>
-        <span>Carte bancaire ou espèces</span>
+        <span data-i18n="chip1"></span>
+        <span data-i18n="chip2"></span>
+        <span data-i18n="chip3"></span>
       </div>
     </div>
 
     <!-- Module de réservation en 4 étapes -->
     <div class="booking" id="reserver">
-      <div class="eyebrow">Votre prochain trajet</div>
-      <h2>Où souhaitez-vous aller ?</h2>
-      <ol class="steps" aria-label="Étapes de la réservation">
-        <li class="on">1. Trajet</li><li>2. Détails</li><li>3. Contact</li><li>4. Validation</li>
+      <div class="eyebrow" data-i18n="bk.eb"></div>
+      <h2 data-i18n="bk.title"></h2>
+      <ol class="steps" data-i18n-aria="a.steps">
+        <li class="on" data-i18n="bk.s1"></li><li data-i18n="bk.s2"></li><li data-i18n="bk.s3"></li><li data-i18n="bk.s4"></li>
       </ol>
 
       <form id="bk" novalidate>
         <!-- Étape 1 -->
         <div class="pane on" data-step="1">
-          <div class="seg" role="group" aria-label="Type de course">
-            <button type="button" data-type="ville" aria-pressed="true">Course en ville</button>
-            <button type="button" data-type="transfert" aria-pressed="false">Aéroport / gare</button>
+          <div class="seg" role="group" data-i18n-aria="a.type">
+            <button type="button" data-type="ville" aria-pressed="true" data-i18n="bk.ville"></button>
+            <button type="button" data-type="transfert" aria-pressed="false" data-i18n="bk.transfert"></button>
           </div>
           <div class="field">
-            <label for="dep">Adresse de prise en charge</label>
-            <input id="dep" name="dep" autocomplete="street-address" placeholder="Ex. 12 rue de la République, Lyon 2e">
-            <span class="msg">Indiquez l'adresse de départ.</span>
+            <label for="dep" data-i18n="bk.dep"></label>
+            <input id="dep" name="dep" autocomplete="street-address" data-i18n-ph="ph.dep">
+            <span class="msg" data-i18n="err.dep"></span>
           </div>
           <div class="field" id="f-dest-libre">
-            <label for="dest">Destination</label>
-            <input id="dest" name="dest" placeholder="Adresse, hôtel, hôpital…">
-            <span class="msg">Indiquez la destination.</span>
+            <label for="dest" data-i18n="bk.dest"></label>
+            <input id="dest" name="dest" data-i18n-ph="ph.dest">
+            <span class="msg" data-i18n="err.dest"></span>
           </div>
           <div class="field" id="f-dest-fixe" hidden>
-            <label for="destFixe">Aéroport ou gare</label>
+            <label for="destFixe" data-i18n="bk.destFixe"></label>
             <select id="destFixe" name="destFixe"></select>
-            <span class="msg">Choisissez une destination.</span>
+            <span class="msg" data-i18n="err.destFixe"></span>
           </div>
-          <div class="navb"><button type="button" class="btn btn-dark" data-next>Étape suivante</button></div>
+          <div class="navb"><button type="button" class="btn btn-dark" data-next data-i18n="bk.next"></button></div>
         </div>
 
         <!-- Étape 2 -->
         <div class="pane" data-step="2">
           <div class="row2">
-            <div class="field"><label for="date">Date</label><input type="date" id="date" name="date"><span class="msg">Choisissez une date.</span></div>
-            <div class="field"><label for="heure">Heure</label><input type="time" id="heure" name="heure"><span class="msg">Choisissez une heure.</span></div>
+            <div class="field"><label for="date" data-i18n="bk.date"></label><input type="date" id="date" name="date"><span class="msg" data-i18n="err.date"></span></div>
+            <div class="field"><label for="heure" data-i18n="bk.heure"></label><input type="time" id="heure" name="heure"><span class="msg" data-i18n="err.heure"></span></div>
           </div>
           <div class="row3">
-            <div class="field"><label for="pax">Passagers</label><select id="pax" name="pax"></select></div>
-            <div class="field"><label for="bag">Bagages</label><select id="bag" name="bag"></select></div>
-            <div class="field"><label for="veh">Véhicule</label><select id="veh" name="veh"><option value="berline">Berline</option><option value="van">Van (7 places)</option></select></div>
+            <div class="field"><label for="pax" data-i18n="bk.pax"></label><select id="pax" name="pax"></select></div>
+            <div class="field"><label for="bag" data-i18n="bk.bag"></label><select id="bag" name="bag"></select></div>
+            <div class="field"><label for="veh" data-i18n="bk.veh"></label><select id="veh" name="veh"><option value="berline" data-i18n="veh.berline"></option><option value="van" data-i18n="veh.van"></option></select></div>
           </div>
-          <div class="field" id="f-vol" hidden><label for="vol">N° de vol ou de train (facultatif)</label><input id="vol" name="vol" placeholder="Ex. AF7643 — nous suivons les retards"></div>
-          <div class="navb"><button type="button" class="btn back" data-prev>Retour</button><button type="button" class="btn btn-dark" data-next>Étape suivante</button></div>
+          <div class="field" id="f-vol" hidden><label for="vol" data-i18n="bk.vol"></label><input id="vol" name="vol" data-i18n-ph="ph.vol"></div>
+          <div class="navb"><button type="button" class="btn back" data-prev data-i18n="bk.back"></button><button type="button" class="btn btn-dark" data-next data-i18n="bk.next"></button></div>
         </div>
 
         <!-- Étape 3 -->
         <div class="pane" data-step="3">
-          <div class="field"><label for="nom">Nom complet</label><input id="nom" name="nom" autocomplete="name"><span class="msg">Indiquez votre nom.</span></div>
+          <div class="field"><label for="nom" data-i18n="bk.nom"></label><input id="nom" name="nom" autocomplete="name"><span class="msg" data-i18n="err.nom"></span></div>
           <div class="row2">
-            <div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"><span class="msg">Numéro de téléphone invalide.</span></div>
-            <div class="field"><label for="email">E-mail (facultatif)</label><input id="email" name="email" type="email" autocomplete="email"><span class="msg">Adresse e-mail invalide.</span></div>
+            <div class="field"><label for="tel" data-i18n="bk.tel"></label><input id="tel" name="tel" type="tel" autocomplete="tel" data-i18n-ph="ph.tel"><span class="msg" data-i18n="err.tel"></span></div>
+            <div class="field"><label for="email" data-i18n="bk.email"></label><input id="email" name="email" type="email" autocomplete="email"><span class="msg" data-i18n="err.email"></span></div>
           </div>
-          <div class="field"><label for="note">Remarque pour le chauffeur</label><textarea id="note" name="note" placeholder="Siège enfant, fauteuil pliant, code d'accès…"></textarea></div>
-          <div class="navb"><button type="button" class="btn back" data-prev>Retour</button><button type="button" class="btn btn-dark" data-next>Vérifier</button></div>
+          <div class="field"><label for="note" data-i18n="bk.note"></label><textarea id="note" name="note" data-i18n-ph="ph.note"></textarea></div>
+          <div class="navb"><button type="button" class="btn back" data-prev data-i18n="bk.back"></button><button type="button" class="btn btn-dark" data-next data-i18n="bk.check"></button></div>
         </div>
 
         <!-- Étape 4 -->
         <div class="pane" data-step="4">
-          <div class="estimate"><div><small id="estLbl">Prix fixe</small>Votre trajet</div><b id="estVal">—</b></div>
+          <div class="estimate"><div><small id="estLbl"></small><span data-i18n="bk.trip"></span></div><b id="estVal">—</b></div>
           <dl class="recap" id="recap"></dl>
-          <div class="navb"><button type="button" class="btn back" data-prev>Modifier</button><button type="submit" class="btn btn-y">Confirmer la réservation</button></div>
+          <div class="navb"><button type="button" class="btn back" data-prev data-i18n="bk.edit"></button><button type="submit" class="btn btn-y" data-i18n="bk.confirm"></button></div>
         </div>
 
         <!-- Confirmation -->
         <div class="pane" data-step="5">
           <div class="success">
             <div class="tick"><svg class="i" style="width:30px;height:30px"><use href="#i-check"/></svg></div>
-            <h3>Demande bien reçue !</h3>
-            <p style="margin:0;color:var(--muted)">Nous vous rappelons sous 10 minutes pour confirmer votre course.</p>
+            <h3 data-i18n="ok.title"></h3>
+            <p style="margin:0;color:var(--muted)" data-i18n="ok.text"></p>
             <div class="ref" id="ref"></div>
-            <a class="btn btn-y" id="waLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Envoyer aussi par WhatsApp</a>
-            <button type="button" class="btn back" id="again" style="background:var(--paper)">Nouvelle réservation</button>
+            <a class="btn btn-y" id="waLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span data-i18n="ok.wa"></span></a>
+            <button type="button" class="btn back" id="again" style="background:var(--paper)" data-i18n="ok.again"></button>
           </div>
         </div>
       </form>
-      <p class="privacy">Vos données restent confidentielles et ne servent qu'à votre course.</p>
+      <p class="privacy" data-i18n="bk.privacy"></p>
     </div>
   </div>
 </section>
@@ -385,10 +403,10 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <!-- ================= BANDEAU CONFIANCE ================= -->
 <div class="trust">
   <div class="wrap">
-    <div><b>Chez nous à Lyon</b><span>La ville et toute l'agglomération</span></div>
-    <div><b>Aéroport &amp; gares</b><span>Saint-Exupéry, Part-Dieu, Perrache</span></div>
-    <div><b>Accueil personnalisé</b><span>Particuliers et professionnels</span></div>
-    <div><b>Paiement simple</b><span>CB, espèces ou sur facture</span></div>
+    <div><b data-i18n="t1b"></b><span data-i18n="t1s"></span></div>
+    <div><b data-i18n="t2b"></b><span data-i18n="t2s"></span></div>
+    <div><b data-i18n="t3b"></b><span data-i18n="t3s"></span></div>
+    <div><b data-i18n="t4b"></b><span data-i18n="t4s"></span></div>
   </div>
 </div>
 
@@ -396,35 +414,35 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <div><div class="eyebrow">Deux services, la même attention</div><h2>Le bon trajet, pour chaque destination.</h2></div>
-      <p>Besoin d'un taxi en ville ou d'un départ serein vers l'aéroport ? Nous vous emmenons là où vous devez être, à l'heure.</p>
+      <div><div class="eyebrow" data-i18n="sv.eb"></div><h2 data-i18n="sv.h2"></h2></div>
+      <p data-i18n="sv.p"></p>
     </div>
     <div class="duo">
       <a class="card" href="#reserver" data-pick="ville">
-        <img src="img/ville.jpg" alt="Taxi circulant en ville au crépuscule" loading="lazy">
+        <img src="img/ville.jpg" data-i18n-alt="alt.ville" alt="" loading="lazy">
         <div class="in">
-          <div class="eyebrow">Lyon &amp; alentours</div>
-          <h3>Taxi immédiat</h3>
-          <p>Pour aller au travail, à un dîner ou rentrer chez vous. Un appel et votre taxi est en route, partout dans l'agglomération.</p>
-          <span class="more">Commander un taxi</span>
+          <div class="eyebrow" data-i18n="c1.eb"></div>
+          <h3 data-i18n="c1.h"></h3>
+          <p data-i18n="c1.p"></p>
+          <span class="more" data-i18n="c1.more"></span>
         </div>
       </a>
       <a class="card" href="#reserver" data-pick="transfert">
-        <img src="img/aeroport.jpg" alt="Voyageurs avec bagages dans un terminal d'aéroport" loading="lazy">
+        <img src="img/aeroport.jpg" data-i18n-alt="alt.aero" alt="" loading="lazy">
         <div class="in">
-          <div class="eyebrow">Saint-Exupéry · Gares · Genève</div>
-          <h3>Transferts aéroport</h3>
-          <p>Un début et une fin de voyage sans stress. Prix fixe annoncé à l'avance, suivi de votre vol, aide aux bagages.</p>
-          <span class="more">Réserver un transfert</span>
+          <div class="eyebrow" data-i18n="c2.eb"></div>
+          <h3 data-i18n="c2.h"></h3>
+          <p data-i18n="c2.p"></p>
+          <span class="more" data-i18n="c2.more"></span>
         </div>
       </a>
     </div>
 
     <div class="list">
-      <div class="it"><span class="n">01</span><h3>Transport professionnel</h3><p>Rendez-vous clients, séminaires, salons à Eurexpo. Compte entreprise et facturation mensuelle sur demande.</p></div>
-      <div class="it"><span class="n">02</span><h3>Taxi conventionné</h3><p>Transport assis de patients vers hôpitaux et cliniques, pris en charge par l'Assurance Maladie sur prescription médicale.</p></div>
-      <div class="it"><span class="n">03</span><h3>Longues distances</h3><p>Grenoble, Annecy, Genève, stations de ski ou Paris : un forfait clair, sans compteur qui tourne.</p></div>
-      <div class="it"><span class="n">04</span><h3>Groupes &amp; familles</h3><p>Van jusqu'à 7 passagers avec grand coffre, sièges enfants disponibles sur demande.</p></div>
+      <div class="it"><span class="n">01</span><h3 data-i18n="l1.h"></h3><p data-i18n="l1.p"></p></div>
+      <div class="it"><span class="n">02</span><h3 data-i18n="l2.h"></h3><p data-i18n="l2.p"></p></div>
+      <div class="it"><span class="n">03</span><h3 data-i18n="l3.h"></h3><p data-i18n="l3.p"></p></div>
+      <div class="it"><span class="n">04</span><h3 data-i18n="l4.h"></h3><p data-i18n="l4.p"></p></div>
     </div>
   </div>
 </section>
@@ -433,27 +451,27 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <section class="tarifs" id="tarifs">
   <div class="wrap">
     <div class="head">
-      <div><div class="eyebrow">Prix fixes, sans surprise</div><h2>Le prix annoncé est le prix payé.</h2></div>
-      <p>Pour les aéroports et les gares, le tarif est forfaitaire depuis Lyon intra-muros, de jour comme de nuit, bagages compris.</p>
+      <div><div class="eyebrow" data-i18n="tf.eb"></div><h2 data-i18n="tf.h2"></h2></div>
+      <p data-i18n="tf.p"></p>
     </div>
     <table class="ptable">
-      <thead><tr><th>Trajet depuis Lyon</th><th class="d">Durée moyenne</th><th>À partir de</th></tr></thead>
+      <thead><tr><th data-i18n="tf.th1"></th><th class="d" data-i18n="tf.th2"></th><th data-i18n="tf.th3"></th></tr></thead>
       <tbody id="ptBody"></tbody>
     </table>
-    <p class="note">Tarifs indicatifs pour une berline jusqu'à 4 passagers. Supplément van : +15 €. Les courses en ville sont facturées au compteur selon le tarif préfectoral en vigueur.</p>
+    <p class="note" data-i18n="tf.note"></p>
   </div>
 </section>
 
 <!-- ================= À PROPOS ================= -->
 <section id="apropos">
   <div class="wrap about">
-    <div class="ph"><img src="img/berline.jpg" alt="Berline noire dans une rue de nuit" loading="lazy"></div>
+    <div class="ph"><img src="img/berline.jpg" data-i18n-alt="alt.berline" alt="" loading="lazy"></div>
     <div>
-      <div class="eyebrow">Votre chauffeur à votre service</div>
-      <h2>Un chauffeur qui connaît la ville par cœur.</h2>
-      <p>Chez <strong data-cfg="nomComplet">Taxi Horizon</strong>, un taxi est toujours prêt pour vous, que vous ayez besoin d'une berline ou d'un van pour un groupe. Nos chauffeurs connaissent Lyon dans ses moindres rues et choisissent toujours l'itinéraire le plus rapide.</p>
-      <p>Véhicules récents et entretenus, ponctualité, discrétion : réservez en ligne en deux minutes ou par simple appel. Vous payez directement au chauffeur, par carte ou en espèces.</p>
-      <blockquote>« Mon métier, c'est que vous n'ayez à penser à rien d'autre qu'à votre destination. »<cite data-cfg="chauffeur">Karim, fondateur et chauffeur</cite></blockquote>
+      <div class="eyebrow" data-i18n="ab.eb"></div>
+      <h2 data-i18n="ab.h2"></h2>
+      <p data-i18n="ab.p1"></p>
+      <p data-i18n="ab.p2"></p>
+      <blockquote><span data-i18n="ab.quote"></span><cite data-i18n="ab.cite"></cite></blockquote>
     </div>
   </div>
 </section>
@@ -462,24 +480,24 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <section class="reviews" id="avis">
   <div class="wrap">
     <div class="head">
-      <div><div class="eyebrow">Ils ont voyagé avec nous</div><h2>Ce que disent nos clients.</h2></div>
-      <div class="score"><b>4,9</b><div><div class="stars" aria-label="4,9 sur 5">★★★★★</div><span style="color:var(--muted);font-size:15px">sur plus de 180 avis Google</span></div></div>
+      <div><div class="eyebrow" data-i18n="rv.eb"></div><h2 data-i18n="rv.h2"></h2></div>
+      <div class="score"><b id="note"></b><div><div class="stars" aria-hidden="true">★★★★★</div><span style="color:var(--muted);font-size:15px" data-i18n="rv.score"></span></div></div>
     </div>
     <div class="rv" id="rv"></div>
-    <div class="rvnav"><button type="button" aria-label="Avis précédents" data-rv="-1">←</button><button type="button" aria-label="Avis suivants" data-rv="1">→</button></div>
+    <div class="rvnav"><button type="button" data-i18n-aria="a.prev" data-rv="-1">←</button><button type="button" data-i18n-aria="a.next" data-rv="1">→</button></div>
   </div>
 </section>
 
 <!-- ================= FAQ ================= -->
 <section id="faq">
   <div class="wrap faq">
-    <div><div class="eyebrow">Questions fréquentes</div><h2>Tout ce qu'il faut savoir.</h2></div>
+    <div><div class="eyebrow" data-i18n="fq.eb"></div><h2 data-i18n="fq.h2"></h2></div>
     <div>
-      <details open><summary>Combien de temps à l'avance dois-je réserver ?</summary><p>Pour une course immédiate, appelez-nous : un taxi est généralement chez vous en 10 à 15 minutes. Pour un transfert aéroport, nous recommandons de réserver au moins la veille, surtout pour les départs très matinaux.</p></details>
-      <details><summary>Que se passe-t-il si mon vol a du retard ?</summary><p>Indiquez votre numéro de vol lors de la réservation : nous suivons votre arrivée en temps réel et adaptons l'heure de prise en charge, sans frais d'attente supplémentaires.</p></details>
-      <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Carte bancaire (y compris sans contact), espèces, et virement ou facture mensuelle pour les comptes professionnels.</p></details>
-      <details><summary>Puis-je voyager avec des enfants ou un animal ?</summary><p>Oui. Des sièges enfants et rehausseurs sont disponibles gratuitement sur demande. Les animaux de compagnie sont acceptés en sac ou en caisse de transport.</p></details>
-      <details><summary>Le taxi est-il conventionné par la CPAM ?</summary><p>Oui, nous réalisons le transport assis de patients pris en charge par l'Assurance Maladie. Munissez-vous de votre prescription médicale de transport et de votre carte Vitale.</p></details>
+      <details open><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+      <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+      <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+      <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+      <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
     </div>
   </div>
 </section>
@@ -488,21 +506,21 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <section class="zone" id="contact">
   <div class="wrap">
     <div class="head">
-      <div><div class="eyebrow">Zone desservie</div><h2>Lyon et toute la métropole.</h2></div>
-      <p>Nous prenons en charge partout dans le Grand Lyon, et nous allons où vous le souhaitez en France et en Suisse.</p>
+      <div><div class="eyebrow" data-i18n="zn.eb"></div><h2 data-i18n="zn.h2"></h2></div>
+      <p data-i18n="zn.p"></p>
     </div>
     <div class="zgrid">
       <ul class="zlist">
-        <li>Lyon 1er – 9e</li><li>Villeurbanne</li><li>Vénissieux</li><li>Caluire-et-Cuire</li><li>Bron</li><li>Vaulx-en-Velin</li>
+        <li data-i18n="zn.arr"></li><li>Villeurbanne</li><li>Vénissieux</li><li>Caluire-et-Cuire</li><li>Bron</li><li>Vaulx-en-Velin</li>
         <li>Saint-Priest</li><li>Écully</li><li>Tassin</li><li>Oullins</li><li>Décines</li><li>Meyzieu</li>
         <li>Rillieux-la-Pape</li><li>Sainte-Foy-lès-Lyon</li><li>Dardilly</li><li>Limonest</li><li>Colombier-Saugnieu</li><li>Givors</li>
       </ul>
       <div class="contact">
-        <h3>Nous joindre</h3>
-        <a class="line" data-cfg-href="tel" href="#"><svg class="i"><use href="#i-phone"/></svg><div><span>Téléphone · 24h/24</span><b data-cfg="telAffiche"></b></div></a>
-        <a class="line" data-cfg-href="wa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><div><span>WhatsApp</span><b>Écrire un message</b></div></a>
+        <h3 data-i18n="ct.h"></h3>
+        <a class="line" data-cfg-href="tel" href="#"><svg class="i"><use href="#i-phone"/></svg><div><span data-i18n="ct.tel"></span><b data-cfg="telAffiche"></b></div></a>
+        <a class="line" data-cfg-href="wa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><div><span>WhatsApp</span><b data-i18n="ct.wab"></b></div></a>
         <a class="line" data-cfg-href="mail" href="#"><svg class="i"><use href="#i-mail"/></svg><div><span>E-mail</span><b data-cfg="email"></b></div></a>
-        <div class="line"><svg class="i"><use href="#i-pin"/></svg><div><span>Adresse</span><b data-cfg="adresse"></b></div></div>
+        <div class="line"><svg class="i"><use href="#i-pin"/></svg><div><span data-i18n="ct.addr"></span><b data-cfg="adresse"></b></div></div>
       </div>
     </div>
   </div>
@@ -511,10 +529,10 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <!-- ================= APPEL FINAL ================= -->
 <div class="final">
   <div class="wrap">
-    <div><div class="eyebrow" style="color:var(--ink)">Votre trajet commence ici</div><h2>Où allons-nous aujourd'hui ?</h2></div>
+    <div><div class="eyebrow" style="color:var(--ink)" data-i18n="fn.eb"></div><h2 data-i18n="fn.h2"></h2></div>
     <div>
       <a class="tel" data-cfg-href="tel" href="#" data-cfg="telAffiche"></a>
-      <a class="btn btn-dark" href="#reserver">Réserver en ligne</a>
+      <a class="btn btn-dark" href="#reserver" data-i18n="hero.book"></a>
     </div>
   </div>
 </div>
@@ -523,23 +541,23 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 <footer class="foot">
   <div class="wrap">
     <div>
-      <a class="logo" href="#" style="color:#fff"><span class="lamp">TAXI</span><span data-cfg="nom">Horizon</span></a>
-      <p style="max-width:340px">Taxi, transferts aéroport et gares, transport professionnel et conventionné à Lyon et dans la métropole.</p>
+      <a class="logo" href="#" style="color:#fff"><span class="lamp">TAXI</span><span data-cfg="nom"></span></a>
+      <p style="max-width:340px" data-i18n="ft.p"></p>
     </div>
-    <div><h4>Services</h4><ul><li><a href="#services">Taxi en ville</a></li><li><a href="#tarifs">Transferts aéroport</a></li><li><a href="#services">Taxi conventionné</a></li><li><a href="#services">Longues distances</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a data-cfg-href="tel" href="#" data-cfg="telAffiche"></a></li><li><a data-cfg-href="mail" href="#" data-cfg="email"></a></li><li data-cfg="adresse"></li></ul></div>
-    <div class="legal"><span>© <span id="yr"></span> <span data-cfg="nomComplet"></span> · Licence n° <span data-cfg="licence"></span></span><span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span></div>
+    <div><h4 data-i18n="nav.services"></h4><ul><li><a href="#services" data-i18n="ft.l1"></a></li><li><a href="#tarifs" data-i18n="c2.h"></a></li><li><a href="#services" data-i18n="l2.h"></a></li><li><a href="#services" data-i18n="l3.h"></a></li></ul></div>
+    <div><h4 data-i18n="nav.contact"></h4><ul><li><a data-cfg-href="tel" href="#" data-cfg="telAffiche"></a></li><li><a data-cfg-href="mail" href="#" data-cfg="email"></a></li><li data-cfg="adresse"></li></ul></div>
+    <div class="legal"><span>© <span id="yr"></span> <span data-cfg="nomComplet"></span> · <span data-i18n="ft.lic"></span> <span data-cfg="licence"></span></span><span><a href="#" data-i18n="ft.legal"></a> · <a href="#" data-i18n="ft.priv"></a></span></div>
   </div>
 </footer>
 
 <!-- Barre d'actions mobile -->
 <div class="mbar">
-  <a class="btn btn-y" data-cfg-href="tel" href="#"><svg class="i"><use href="#i-phone"/></svg>Appeler</a>
-  <a class="btn btn-ghost" href="#reserver">Réserver</a>
+  <a class="btn btn-y" data-cfg-href="tel" href="#"><svg class="i"><use href="#i-phone"/></svg><span data-i18n="mb.call"></span></a>
+  <a class="btn btn-ghost" href="#reserver" data-i18n="mb.book"></a>
   <a class="btn btn-ghost" data-cfg-href="wa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
-<div class="demo-badge">Maquette de démonstration</div>
+<div class="demo-badge" data-i18n="demo"></div>
 
 <script>
 /* =========================================================
@@ -555,65 +573,293 @@ const CONFIG = {
   email: "contact@taxi-horizon.fr",
   adresse: "Lyon 3e, 69003",
   licence: "ADS-69-0000",
-  chauffeur: "Karim, fondateur et chauffeur",
-  // Destinations à prix fixe (depuis Lyon intra-muros)
+  chauffeur: "Karim",
+  note: 4.9,
+  langueParDefaut: "fr",
+  // Destinations à prix fixe (depuis le centre-ville) — durée en minutes
   forfaits: [
-    { id:"lys",  nom:"Aéroport Lyon-Saint Exupéry", duree:"30 min",  prix:65 },
-    { id:"pdieu",nom:"Gare de Lyon Part-Dieu",      duree:"15 min",  prix:25 },
-    { id:"perr", nom:"Gare de Lyon Perrache",       duree:"15 min",  prix:25 },
-    { id:"tgv",  nom:"Gare TGV Saint-Exupéry",      duree:"30 min",  prix:65 },
-    { id:"gva",  nom:"Aéroport de Genève",          duree:"1 h 45",  prix:260 },
-    { id:"gnb",  nom:"Aéroport Grenoble-Isère",     duree:"55 min",  prix:120 }
+    { id:"lys",   min:30,  prix:65,  nom:{ fr:"Aéroport Lyon-Saint Exupéry", nl:"Luchthaven Lyon-Saint Exupéry", en:"Lyon-Saint Exupéry Airport" } },
+    { id:"pdieu", min:15,  prix:25,  nom:{ fr:"Gare de Lyon Part-Dieu",      nl:"Station Lyon Part-Dieu",        en:"Lyon Part-Dieu station" } },
+    { id:"perr",  min:15,  prix:25,  nom:{ fr:"Gare de Lyon Perrache",       nl:"Station Lyon Perrache",         en:"Lyon Perrache station" } },
+    { id:"tgv",   min:30,  prix:65,  nom:{ fr:"Gare TGV Saint-Exupéry",      nl:"TGV-station Saint-Exupéry",     en:"Saint-Exupéry TGV station" } },
+    { id:"gva",   min:105, prix:260, nom:{ fr:"Aéroport de Genève",          nl:"Luchthaven Genève",             en:"Geneva Airport" } },
+    { id:"gnb",   min:55,  prix:120, nom:{ fr:"Aéroport Grenoble-Isère",     nl:"Luchthaven Grenoble-Isère",     en:"Grenoble-Isère Airport" } }
   ],
   supplementVan: 15,
-  // Avis d'exemple pour la démo
+  // Avis d'exemple pour la démo — [nom, ancienneté, unité, {texte par langue}]
   avis: [
-    ["Sophie M.","il y a 2 jours","Prise en charge à 4 h du matin pour Saint-Exupéry : chauffeur pile à l'heure, voiture impeccable. Parfait pour partir en vacances sereine."],
-    ["Thomas L.","il y a 5 jours","J'utilise ce taxi chaque semaine pour mes rendez-vous professionnels. Ponctuel, discret, facture envoyée directement par e-mail."],
-    ["Nadia B.","il y a 1 semaine","Notre vol avait 2 heures de retard, le chauffeur nous attendait quand même à la sortie avec une pancarte. Très professionnel."],
-    ["Jean-Pierre R.","il y a 2 semaines","Transport conventionné pour mes séances à l'hôpital Édouard-Herriot. Chauffeur patient et très aimable, je recommande."],
-    ["Famille Dubois","il y a 3 semaines","Van spacieux pour 5 personnes et 6 valises vers Genève. Prix fixe respecté, trajet très agréable."],
-    ["Yassine K.","il y a 1 mois","Commandé à la sortie d'un concert à la Halle Tony Garnier, taxi arrivé en 10 minutes. Top !"]
+    ["Sophie M.", 2, "day", {
+      fr:"Prise en charge à 4 h du matin pour Saint-Exupéry : chauffeur pile à l'heure, voiture impeccable. Parfait pour partir en vacances sereine.",
+      nl:"Om 4 uur 's ochtends opgehaald voor Saint-Exupéry: chauffeur precies op tijd, auto brandschoon. Perfect om ontspannen op vakantie te gaan.",
+      en:"Picked up at 4 a.m. for Saint-Exupéry: driver right on time, spotless car. A perfect, relaxed start to our holiday." }],
+    ["Thomas L.", 5, "day", {
+      fr:"J'utilise ce taxi chaque semaine pour mes rendez-vous professionnels. Ponctuel, discret, facture envoyée directement par e-mail.",
+      nl:"Ik gebruik deze taxi elke week voor zakelijke afspraken. Stipt, discreet en de factuur komt direct per e-mail.",
+      en:"I use this taxi every week for business meetings. Punctual, discreet, and the invoice arrives straight by email." }],
+    ["Nadia B.", 1, "week", {
+      fr:"Notre vol avait 2 heures de retard, le chauffeur nous attendait quand même à la sortie avec une pancarte. Très professionnel.",
+      nl:"Onze vlucht had 2 uur vertraging, maar de chauffeur stond ons toch op te wachten met een naambordje. Heel professioneel.",
+      en:"Our flight was 2 hours late, but the driver was still waiting for us at arrivals with a name sign. Very professional." }],
+    ["Jean-Pierre R.", 2, "week", {
+      fr:"Transport conventionné pour mes séances à l'hôpital Édouard-Herriot. Chauffeur patient et très aimable, je recommande.",
+      nl:"Ziekenvervoer naar mijn behandelingen in het Édouard-Herriot-ziekenhuis. Geduldige en heel vriendelijke chauffeur, een aanrader.",
+      en:"Medical transport to my sessions at Édouard-Herriot hospital. Patient, very kind driver. Highly recommended." }],
+    ["Pieter de V.", 3, "week", {
+      fr:"Van spacieux pour 5 personnes et 6 valises vers Genève. Prix fixe respecté, trajet très agréable.",
+      nl:"Ruime taxibus voor 5 personen en 6 koffers naar Genève. Vaste prijs netjes nagekomen, heel prettige rit.",
+      en:"Spacious van for 5 people and 6 suitcases to Geneva. Fixed price honoured, a very pleasant trip." }],
+    ["Yassine K.", 1, "month", {
+      fr:"Commandé à la sortie d'un concert à la Halle Tony Garnier, taxi arrivé en 10 minutes. Top !",
+      nl:"Besteld na een concert in de Halle Tony Garnier, binnen 10 minuten stond de taxi er. Top!",
+      en:"Ordered after a concert at the Halle Tony Garnier, the taxi arrived within 10 minutes. Great!" }]
   ]
 };
 
-/* ---------- Injection de la configuration ---------- */
+/* =========================================================
+   TRADUCTIONS — [français, néerlandais, anglais]
+   {ville}, {nomComplet}, {chauffeur}, {van} sont remplacés automatiquement
+   ========================================================= */
+const T = {
+  "meta.title":[`{nomComplet} {ville} — Taxi 24h/24 & transferts aéroport`,`{nomComplet} {ville} — Taxi 24/7 & airport service`,`{nomComplet} {ville} — 24/7 taxi & airport transfers`],
+  "meta.desc":[`Taxi à {ville} et ses environs, 24h/24 et 7j/7. Transferts aéroport et gares à prix fixe. Réservation en ligne ou par téléphone.`,`Taxi in {ville} en omgeving, 24/7. Vaste prijzen naar luchthaven en station. Online reserveren of bellen.`,`Taxi in {ville} and the surrounding area, 24/7. Fixed-price airport and station transfers. Book online or by phone.`],
+  "a.home":[`Accueil`,`Home`,`Home`],
+  "a.nav":[`Navigation principale`,`Hoofdmenu`,`Main navigation`],
+  "a.lang":[`Choix de la langue`,`Taalkeuze`,`Language`],
+  "a.steps":[`Étapes de la réservation`,`Stappen van de reservering`,`Booking steps`],
+  "a.type":[`Type de course`,`Soort rit`,`Ride type`],
+  "a.prev":[`Avis précédents`,`Vorige reviews`,`Previous reviews`],
+  "a.next":[`Avis suivants`,`Volgende reviews`,`Next reviews`],
+  "logo.sub":[`{ville} & agglomération`,`{ville} & omgeving`,`{ville} & surroundings`],
+  "nav.services":[`Services`,`Diensten`,`Services`],
+  "nav.tarifs":[`Tarifs`,`Tarieven`,`Prices`],
+  "nav.avis":[`Avis`,`Reviews`,`Reviews`],
+  "nav.faq":[`Questions`,`Vragen`,`FAQ`],
+  "nav.contact":[`Contact`,`Contact`,`Contact`],
+  "hero.eb":[`Taxi · Transferts aéroport & gares`,`Taxi · Luchthaven- & stationsvervoer`,`Taxi · Airport & station transfers`],
+  "hero.h1":[`Votre taxi à {ville}. <em>Chaque trajet, avec attention.</em>`,`Uw taxi in {ville}. <em>Elke rit met aandacht.</em>`,`Your taxi in {ville}. <em>Every ride, with care.</em>`],
+  "hero.lead":[`D'un rendez-vous en ville à votre vol au départ de Saint-Exupéry : voyagez confortablement, avec un chauffeur attentif du départ jusqu'à l'arrivée.`,`Van een afspraak in de stad tot uw vlucht vanaf Saint-Exupéry: reis comfortabel, met een attente chauffeur van vertrek tot aankomst.`,`From a meeting in town to your flight from Saint-Exupéry: travel in comfort, with an attentive driver from pick-up to drop-off.`],
+  "hero.call":[`Appeler un taxi`,`Bel direct een taxi`,`Call a taxi`],
+  "hero.book":[`Réserver en ligne`,`Online reserveren`,`Book online`],
+  "chip1":[`24h/24 · 7j/7`,`24/7 bereikbaar`,`Available 24/7`],
+  "chip2":[`Prix fixes aéroport & gares`,`Vaste prijzen luchthaven & station`,`Fixed airport & station fares`],
+  "chip3":[`Carte bancaire ou espèces`,`Pinnen of contant`,`Card or cash`],
+  "bk.eb":[`Votre prochain trajet`,`Uw volgende rit`,`Your next ride`],
+  "bk.title":[`Où souhaitez-vous aller ?`,`Waar mogen we u naartoe brengen?`,`Where can we take you?`],
+  "bk.s1":[`1. Trajet`,`1. Rit`,`1. Ride`],
+  "bk.s2":[`2. Détails`,`2. Details`,`2. Details`],
+  "bk.s3":[`3. Contact`,`3. Contact`,`3. Contact`],
+  "bk.s4":[`4. Validation`,`4. Controle`,`4. Review`],
+  "bk.ville":[`Course en ville`,`Rit in de stad`,`City ride`],
+  "bk.transfert":[`Aéroport / gare`,`Luchthaven / station`,`Airport / station`],
+  "bk.dep":[`Adresse de prise en charge`,`Ophaaladres`,`Pick-up address`],
+  "ph.dep":[`Ex. 12 rue de la République, Lyon 2e`,`Bijv. 12 rue de la République, Lyon`,`E.g. 12 rue de la République, Lyon`],
+  "err.dep":[`Indiquez l'adresse de départ.`,`Vul het ophaaladres in.`,`Please enter the pick-up address.`],
+  "bk.dest":[`Destination`,`Bestemming`,`Destination`],
+  "ph.dest":[`Adresse, hôtel, hôpital…`,`Adres, hotel, ziekenhuis…`,`Address, hotel, hospital…`],
+  "err.dest":[`Indiquez la destination.`,`Vul de bestemming in.`,`Please enter the destination.`],
+  "bk.destFixe":[`Aéroport ou gare`,`Luchthaven of station`,`Airport or station`],
+  "err.destFixe":[`Choisissez une destination.`,`Kies een bestemming.`,`Please choose a destination.`],
+  "bk.next":[`Étape suivante`,`Volgende stap`,`Next step`],
+  "bk.date":[`Date`,`Datum`,`Date`],
+  "err.date":[`Choisissez une date.`,`Kies een datum.`,`Please choose a date.`],
+  "bk.heure":[`Heure`,`Tijd`,`Time`],
+  "err.heure":[`Choisissez une heure.`,`Kies een tijd.`,`Please choose a time.`],
+  "bk.pax":[`Passagers`,`Passagiers`,`Passengers`],
+  "bk.bag":[`Bagages`,`Koffers`,`Luggage`],
+  "bk.veh":[`Véhicule`,`Voertuig`,`Vehicle`],
+  "veh.berline":[`Berline`,`Personenauto`,`Sedan`],
+  "veh.van":[`Van (7 places)`,`Taxibus (7 pers.)`,`Van (7 seats)`],
+  "bk.vol":[`N° de vol ou de train (facultatif)`,`Vlucht- of treinnummer (optioneel)`,`Flight or train number (optional)`],
+  "ph.vol":[`Ex. AF7643 — nous suivons les retards`,`Bijv. KL1415 — wij volgen vertragingen`,`E.g. BA362 — we track delays`],
+  "bk.back":[`Retour`,`Terug`,`Back`],
+  "bk.nom":[`Nom complet`,`Volledige naam`,`Full name`],
+  "err.nom":[`Indiquez votre nom.`,`Vul uw naam in.`,`Please enter your name.`],
+  "bk.tel":[`Téléphone`,`Telefoon`,`Phone`],
+  "ph.tel":[`06 12 34 56 78`,`+31 6 12345678`,`+44 7700 900123`],
+  "err.tel":[`Numéro de téléphone invalide.`,`Ongeldig telefoonnummer.`,`Invalid phone number.`],
+  "bk.email":[`E-mail (facultatif)`,`E-mail (optioneel)`,`Email (optional)`],
+  "err.email":[`Adresse e-mail invalide.`,`Ongeldig e-mailadres.`,`Invalid email address.`],
+  "bk.note":[`Remarque pour le chauffeur`,`Opmerking voor de chauffeur`,`Note for the driver`],
+  "ph.note":[`Siège enfant, fauteuil pliant, code d'accès…`,`Kinderzitje, opvouwbare rolstoel, toegangscode…`,`Child seat, folding wheelchair, door code…`],
+  "bk.check":[`Vérifier`,`Controleren`,`Review`],
+  "bk.trip":[`Votre trajet`,`Uw rit`,`Your ride`],
+  "bk.edit":[`Modifier`,`Wijzigen`,`Edit`],
+  "bk.confirm":[`Confirmer la réservation`,`Reservering bevestigen`,`Confirm booking`],
+  "bk.privacy":[`Vos données restent confidentielles et ne servent qu'à votre course.`,`Uw gegevens blijven privé en worden alleen voor uw rit gebruikt.`,`Your details stay private and are only used for your ride.`],
+  "ok.title":[`Demande bien reçue !`,`Aanvraag ontvangen!`,`Request received!`],
+  "ok.text":[`Nous vous rappelons sous 10 minutes pour confirmer votre course.`,`Wij bellen u binnen 10 minuten terug om uw rit te bevestigen.`,`We'll call you back within 10 minutes to confirm your ride.`],
+  "ok.wa":[`Envoyer aussi par WhatsApp`,`Ook via WhatsApp versturen`,`Also send via WhatsApp`],
+  "ok.again":[`Nouvelle réservation`,`Nieuwe reservering`,`New booking`],
+  "js.choose":[`Choisir…`,`Kies…`,`Choose…`],
+  "js.meter":[`Au compteur`,`Op de meter`,`Metered`],
+  "js.meterLbl":[`Tarif réglementé`,`Officieel tarief`,`Regulated fare`],
+  "js.fixedLbl":[`Prix fixe, bagages compris`,`Vaste prijs, incl. bagage`,`Fixed price, luggage included`],
+  "js.bags":[`bagage(s)`,`koffer(s)`,`bag(s)`],
+  "js.at":[`à`,`om`,`at`],
+  "js.ref":[`Référence`,`Referentie`,`Reference`],
+  "r.dep":[`Départ`,`Vertrek`,`From`],
+  "r.arr":[`Arrivée`,`Bestemming`,`To`],
+  "r.when":[`Quand`,`Wanneer`,`When`],
+  "r.pax":[`Passagers`,`Passagiers`,`Passengers`],
+  "r.contact":[`Contact`,`Contact`,`Contact`],
+  "r.flight":[`Vol / train`,`Vlucht / trein`,`Flight / train`],
+  "wa.hello":[`Bonjour, je souhaite réserver un taxi`,`Goedendag, ik wil graag een taxi reserveren`,`Hello, I would like to book a taxi`],
+  "t1b":[`Chez nous à {ville}`,`Thuis in {ville}`,`At home in {ville}`],
+  "t1s":[`La ville et toute l'agglomération`,`De stad en de hele regio`,`The city and the whole area`],
+  "t2b":[`Aéroport & gares`,`Luchthaven & stations`,`Airport & stations`],
+  "t2s":[`Saint-Exupéry, Part-Dieu, Perrache`,`Saint-Exupéry, Part-Dieu, Perrache`,`Saint-Exupéry, Part-Dieu, Perrache`],
+  "t3b":[`Accueil personnalisé`,`Persoonlijke aandacht`,`Personal service`],
+  "t3s":[`Particuliers et professionnels`,`Zakelijk en particulier`,`Private and business clients`],
+  "t4b":[`Paiement simple`,`Eenvoudig betalen`,`Easy payment`],
+  "t4s":[`CB, espèces ou sur facture`,`Pin, contant of op factuur`,`Card, cash or invoice`],
+  "sv.eb":[`Deux services, la même attention`,`Twee diensten, dezelfde aandacht`,`Two services, the same care`],
+  "sv.h2":[`Le bon trajet, pour chaque destination.`,`Voor elke bestemming de juiste rit.`,`The right ride for every destination.`],
+  "sv.p":[`Besoin d'un taxi en ville ou d'un départ serein vers l'aéroport ? Nous vous emmenons là où vous devez être, à l'heure.`,`Een taxi nodig in de stad of ontspannen naar de luchthaven? Wij brengen u op tijd waar u moet zijn.`,`Need a taxi in town or a relaxed trip to the airport? We get you where you need to be, on time.`],
+  "alt.hero":[`Enseigne lumineuse de taxi la nuit`,`Verlicht taxibord in de nacht`,`Illuminated taxi sign at night`],
+  "alt.ville":[`Taxi circulant en ville au crépuscule`,`Taxi in de stad bij schemering`,`Taxi driving through the city at dusk`],
+  "alt.aero":[`Voyageurs avec bagages dans un terminal d'aéroport`,`Reizigers met koffers in een luchthaventerminal`,`Travellers with luggage in an airport terminal`],
+  "alt.berline":[`Berline noire dans une rue de nuit`,`Zwarte auto in een straat bij nacht`,`Black car on a street at night`],
+  "c1.eb":[`{ville} & alentours`,`{ville} & omgeving`,`{ville} & surroundings`],
+  "c1.h":[`Taxi immédiat`,`Direct een taxi`,`Taxi on demand`],
+  "c1.p":[`Pour aller au travail, à un dîner ou rentrer chez vous. Un appel et votre taxi est en route, partout dans l'agglomération.`,`Naar uw werk, een diner of weer naar huis. Eén telefoontje en uw taxi is onderweg, overal in de regio.`,`To work, to dinner or back home. One call and your taxi is on its way, anywhere in the area.`],
+  "c1.more":[`Commander un taxi`,`Taxi bestellen`,`Order a taxi`],
+  "c2.eb":[`Saint-Exupéry · Gares · Genève`,`Saint-Exupéry · Stations · Genève`,`Saint-Exupéry · Stations · Geneva`],
+  "c2.h":[`Transferts aéroport`,`Airport service`,`Airport transfers`],
+  "c2.p":[`Un début et une fin de voyage sans stress. Prix fixe annoncé à l'avance, suivi de votre vol, aide aux bagages.`,`Een ontspannen begin en einde van uw reis. Vaste prijs vooraf, wij volgen uw vlucht en helpen met de koffers.`,`A stress-free start and end to your trip. Fixed price in advance, flight tracking and help with your luggage.`],
+  "c2.more":[`Réserver un transfert`,`Rit naar de luchthaven plannen`,`Book a transfer`],
+  "l1.h":[`Transport professionnel`,`Zakelijk vervoer`,`Business travel`],
+  "l1.p":[`Rendez-vous clients, séminaires, salons à Eurexpo. Compte entreprise et facturation mensuelle sur demande.`,`Klantafspraken, seminars en beurzen in Eurexpo. Zakelijk account en maandfactuur op aanvraag.`,`Client meetings, seminars and trade fairs at Eurexpo. Business accounts and monthly invoicing on request.`],
+  "l2.h":[`Taxi conventionné`,`Ziekenvervoer`,`Medical transport`],
+  "l2.p":[`Transport assis de patients vers hôpitaux et cliniques, pris en charge par l'Assurance Maladie sur prescription médicale.`,`Zittend vervoer van patiënten naar ziekenhuizen en klinieken, vergoed door de Franse zorgverzekering op medisch voorschrift.`,`Seated patient transport to hospitals and clinics, covered by French health insurance with a medical prescription.`],
+  "l3.h":[`Longues distances`,`Lange afstanden`,`Long distance`],
+  "l3.p":[`Grenoble, Annecy, Genève, stations de ski ou Paris : un forfait clair, sans compteur qui tourne.`,`Grenoble, Annecy, Genève, wintersportplaatsen of Parijs: één duidelijke vaste prijs, zonder lopende meter.`,`Grenoble, Annecy, Geneva, ski resorts or Paris: one clear fixed price, no running meter.`],
+  "l4.h":[`Groupes & familles`,`Groepen & gezinnen`,`Groups & families`],
+  "l4.p":[`Van jusqu'à 7 passagers avec grand coffre, sièges enfants disponibles sur demande.`,`Taxibus tot 7 personen met grote kofferruimte, kinderzitjes op aanvraag.`,`Van for up to 7 passengers with a large boot, child seats on request.`],
+  "tf.eb":[`Prix fixes, sans surprise`,`Vaste prijzen, geen verrassingen`,`Fixed prices, no surprises`],
+  "tf.h2":[`Le prix annoncé est le prix payé.`,`De afgesproken prijs is wat u betaalt.`,`The price quoted is the price you pay.`],
+  "tf.p":[`Pour les aéroports et les gares, le tarif est forfaitaire depuis {ville} intra-muros, de jour comme de nuit, bagages compris.`,`Naar luchthavens en stations rijden wij voor een vaste prijs vanuit het centrum van {ville}, dag en nacht, inclusief bagage.`,`For airports and stations, fares are fixed from central {ville}, day and night, luggage included.`],
+  "tf.th1":[`Trajet depuis {ville}`,`Rit vanuit {ville}`,`Ride from {ville}`],
+  "tf.th2":[`Durée moyenne`,`Gemiddelde reistijd`,`Average time`],
+  "tf.th3":[`À partir de`,`Vanaf`,`From`],
+  "tf.book":[`Réserver`,`Reserveren`,`Book`],
+  "tf.note":[`Tarifs indicatifs pour une berline jusqu'à 4 passagers. Supplément van : +{van}. Les courses en ville sont facturées au compteur selon le tarif préfectoral en vigueur.`,`Indicatieve tarieven voor een personenauto tot 4 passagiers. Toeslag taxibus: +{van}. Ritten in de stad worden afgerekend op de meter volgens het geldende officiële tarief.`,`Indicative fares for a sedan with up to 4 passengers. Van supplement: +{van}. City rides are charged on the meter at the official regulated rate.`],
+  "ab.eb":[`Votre chauffeur à votre service`,`Uw chauffeur tot uw dienst`,`Your driver at your service`],
+  "ab.h2":[`Un chauffeur qui connaît la ville par cœur.`,`Een chauffeur die de stad op zijn duimpje kent.`,`A driver who knows the city inside out.`],
+  "ab.p1":[`Chez <strong>{nomComplet}</strong>, un taxi est toujours prêt pour vous, que vous ayez besoin d'une berline ou d'un van pour un groupe. Nos chauffeurs connaissent {ville} dans ses moindres rues et choisissent toujours l'itinéraire le plus rapide.`,`Bij <strong>{nomComplet}</strong> staat er altijd een taxi voor u klaar, of u nu een personenauto nodig hebt of een busje voor een groep. Onze chauffeurs kennen {ville} door en door en kiezen altijd de snelste route.`,`At <strong>{nomComplet}</strong>, a taxi is always ready for you, whether you need a sedan or a van for a group. Our drivers know every street in {ville} and always take the fastest route.`],
+  "ab.p2":[`Véhicules récents et entretenus, ponctualité, discrétion : réservez en ligne en deux minutes ou par simple appel. Vous payez directement au chauffeur, par carte ou en espèces.`,`Moderne, goed onderhouden auto's, stiptheid en discretie: reserveer in twee minuten online of bel ons gewoon. U betaalt direct bij de chauffeur, met pin of contant.`,`Recent, well-maintained vehicles, punctuality and discretion: book online in two minutes or simply give us a call. Pay the driver directly, by card or cash.`],
+  "ab.quote":[`« Mon métier, c'est que vous n'ayez à penser à rien d'autre qu'à votre destination. »`,`„Mijn vak is ervoor zorgen dat u alleen nog aan uw bestemming hoeft te denken.”`,`“My job is to make sure the only thing you have to think about is your destination.”`],
+  "ab.cite":[`{chauffeur}, fondateur et chauffeur`,`{chauffeur}, oprichter en chauffeur`,`{chauffeur}, founder and driver`],
+  "rv.eb":[`Ils ont voyagé avec nous`,`Ervaringen van reizigers`,`They rode with us`],
+  "rv.h2":[`Ce que disent nos clients.`,`Wat onze klanten zeggen.`,`What our customers say.`],
+  "rv.score":[`sur plus de 180 avis Google`,`op basis van ruim 180 Google-reviews`,`from over 180 Google reviews`],
+  "fq.eb":[`Questions fréquentes`,`Veelgestelde vragen`,`Frequently asked questions`],
+  "fq.h2":[`Tout ce qu'il faut savoir.`,`Alles wat u moet weten.`,`Everything you need to know.`],
+  "q1":[`Combien de temps à l'avance dois-je réserver ?`,`Hoe ver van tevoren moet ik reserveren?`,`How far in advance should I book?`],
+  "a1":[`Pour une course immédiate, appelez-nous : un taxi est généralement chez vous en 10 à 15 minutes. Pour un transfert aéroport, nous recommandons de réserver au moins la veille, surtout pour les départs très matinaux.`,`Voor een directe rit belt u ons gewoon: meestal staat er binnen 10 tot 15 minuten een taxi voor de deur. Voor een rit naar de luchthaven raden wij aan uiterlijk de dag ervoor te reserveren, zeker bij vroege vertrektijden.`,`For an immediate ride, just call us: a taxi is usually at your door within 10 to 15 minutes. For airport transfers we recommend booking at least the day before, especially for early departures.`],
+  "q2":[`Que se passe-t-il si mon vol a du retard ?`,`Wat als mijn vlucht vertraging heeft?`,`What if my flight is delayed?`],
+  "a2":[`Indiquez votre numéro de vol lors de la réservation : nous suivons votre arrivée en temps réel et adaptons l'heure de prise en charge, sans frais d'attente supplémentaires.`,`Vermeld uw vluchtnummer bij het reserveren: wij volgen uw aankomst live en passen de ophaaltijd aan, zonder extra wachtkosten.`,`Add your flight number when booking: we track your arrival in real time and adjust the pick-up time, with no extra waiting charges.`],
+  "q3":[`Quels moyens de paiement acceptez-vous ?`,`Hoe kan ik betalen?`,`Which payment methods do you accept?`],
+  "a3":[`Carte bancaire (y compris sans contact), espèces, et virement ou facture mensuelle pour les comptes professionnels.`,`Met pin of creditcard (ook contactloos), contant, of via overboeking en maandfactuur voor zakelijke klanten.`,`Debit or credit card (including contactless), cash, or bank transfer and monthly invoicing for business accounts.`],
+  "q4":[`Puis-je voyager avec des enfants ou un animal ?`,`Kan ik reizen met kinderen of een huisdier?`,`Can I travel with children or a pet?`],
+  "a4":[`Oui. Des sièges enfants et rehausseurs sont disponibles gratuitement sur demande. Les animaux de compagnie sont acceptés en sac ou en caisse de transport.`,`Ja. Kinderzitjes en zittingverhogers zijn gratis op aanvraag beschikbaar. Huisdieren zijn welkom in een tas of reismand.`,`Yes. Child seats and booster seats are available free of charge on request. Pets are welcome in a bag or carrier.`],
+  "q5":[`Le taxi est-il conventionné par la CPAM ?`,`Verzorgen jullie ook ziekenvervoer?`,`Do you offer approved medical transport?`],
+  "a5":[`Oui, nous réalisons le transport assis de patients pris en charge par l'Assurance Maladie. Munissez-vous de votre prescription médicale de transport et de votre carte Vitale.`,`Ja, wij verzorgen zittend ziekenvervoer dat door de Franse zorgverzekering (Assurance Maladie) wordt vergoed. Neem uw medisch vervoersvoorschrift en uw carte Vitale mee.`,`Yes, we provide seated patient transport covered by French health insurance (Assurance Maladie). Please bring your medical transport prescription and your carte Vitale.`],
+  "zn.eb":[`Zone desservie`,`Werkgebied`,`Service area`],
+  "zn.h2":[`{ville} et toute la métropole.`,`{ville} en de hele regio.`,`{ville} and the whole metro area.`],
+  "zn.p":[`Nous prenons en charge partout dans le Grand {ville}, et nous allons où vous le souhaitez en France et en Suisse.`,`Wij halen u overal in de regio {ville} op en rijden u waar u maar wilt in Frankrijk en Zwitserland.`,`We pick you up anywhere in Greater {ville} and drive you wherever you like in France and Switzerland.`],
+  "zn.arr":[`{ville} 1er – 9e`,`{ville} 1e – 9e arr.`,`{ville} 1st – 9th`],
+  "ct.h":[`Nous joindre`,`Contact opnemen`,`Get in touch`],
+  "ct.tel":[`Téléphone · 24h/24`,`Telefoon · 24/7`,`Phone · 24/7`],
+  "ct.wab":[`Écrire un message`,`Stuur een bericht`,`Send a message`],
+  "ct.addr":[`Adresse`,`Adres`,`Address`],
+  "fn.eb":[`Votre trajet commence ici`,`Uw rit begint hier`,`Your ride starts here`],
+  "fn.h2":[`Où allons-nous aujourd'hui ?`,`Waar gaat uw volgende rit naartoe?`,`Where are we going today?`],
+  "ft.p":[`Taxi, transferts aéroport et gares, transport professionnel et conventionné à {ville} et dans la métropole.`,`Taxi, luchthaven- en stationsvervoer, zakelijk vervoer en ziekenvervoer in {ville} en omgeving.`,`Taxi, airport and station transfers, business and medical transport in {ville} and the surrounding area.`],
+  "ft.l1":[`Taxi en ville`,`Taxi in de stad`,`City taxi`],
+  "ft.lic":[`Licence n°`,`Vergunning nr.`,`Licence no.`],
+  "ft.legal":[`Mentions légales`,`Juridische informatie`,`Legal notice`],
+  "ft.priv":[`Confidentialité`,`Privacy`,`Privacy`],
+  "mb.call":[`Appeler`,`Bellen`,`Call`],
+  "mb.book":[`Réserver`,`Reserveren`,`Book`],
+  "demo":[`Maquette de démonstration`,`Demoversie`,`Demo mock-up`]
+};
+
+/* ---------- Outils ---------- */
+const LANGUES = ["fr","nl","en"];
+const LOCALES = { fr:"fr-FR", nl:"nl-NL", en:"en-GB" };
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+let lang = "fr";
+const loc = () => LOCALES[lang];
+const euro = n => new Intl.NumberFormat(loc(), { style:"currency", currency:"EUR", maximumFractionDigits:0 }).format(n);
+const t = k => {
+  const v = T[k]; if (!v) return k;
+  return v[LANGUES.indexOf(lang)]
+    .replaceAll("{ville}", CONFIG.ville).replaceAll("{nomComplet}", CONFIG.nomComplet)
+    .replaceAll("{chauffeur}", CONFIG.chauffeur).replaceAll("{van}", euro(CONFIG.supplementVan));
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const duree = m => m < 60 ? `${m} min` : `${Math.floor(m/60)} ${lang === "nl" ? "u" : "h"} ${String(m%60).padStart(2,"0")}`;
+
+/* ---------- Coordonnées (indépendantes de la langue) ---------- */
 $$("[data-cfg]").forEach(el => { const v = CONFIG[el.dataset.cfg]; if (v) el.textContent = v; });
 const liens = { tel:"tel:"+CONFIG.telIntl, mail:"mailto:"+CONFIG.email, wa:"https://wa.me/"+CONFIG.whatsapp };
 $$("[data-cfg-href]").forEach(el => el.href = liens[el.dataset.cfgHref]);
 $("#yr").textContent = new Date().getFullYear();
-const euro = n => n.toLocaleString("fr-FR") + " €";
 
-/* ---------- Tableau des tarifs ---------- */
-$("#ptBody").innerHTML = CONFIG.forfaits.map(f =>
-  `<tr><td>${f.nom}</td><td class="d">${f.duree}</td><td class="p">${euro(f.prix)}<a class="bk" href="#reserver" data-forfait="${f.id}">Réserver</a></td></tr>`).join("");
+/* ---------- Éléments générés ---------- */
+function rendreTarifs(){
+  $("#ptBody").innerHTML = CONFIG.forfaits.map(f =>
+    `<tr><td>${f.nom[lang]}</td><td class="d">${duree(f.min)}</td><td class="p">${euro(f.prix)}<a class="bk" href="#reserver" data-forfait="${f.id}">${t("tf.book")}</a></td></tr>`).join("");
+}
+function rendreAvis(){
+  const rtf = new Intl.RelativeTimeFormat(loc(), { numeric:"auto" });
+  const ini = n => n.split(/[\s-]+/).map(p => p[0]).join("").slice(0,2).toUpperCase();
+  $("#rv").innerHTML = CONFIG.avis.map(([n, q, u, txt]) =>
+    `<article><div class="stars" aria-hidden="true">★★★★★</div><p>${txt[lang]}</p><footer><div class="av">${ini(n)}</div><div><b>${n}</b><span>${rtf.format(-q, u)}</span></div></footer></article>`).join("");
+  $("#note").textContent = CONFIG.note.toLocaleString(loc());
+}
+function rendreListes(){
+  const v = $("#destFixe").value;
+  $("#destFixe").innerHTML = `<option value="">${t("js.choose")}</option>` + CONFIG.forfaits.map(f => `<option value="${f.id}">${f.nom[lang]} — ${euro(f.prix)}</option>`).join("");
+  $("#destFixe").value = v;
+}
 
-/* ---------- Avis ---------- */
-const initiales = n => n.split(/[\s-]+/).map(p => p[0]).join("").slice(0,2).toUpperCase();
-$("#rv").innerHTML = CONFIG.avis.map(([n,d,t]) =>
-  `<article><div class="stars" aria-hidden="true">★★★★★</div><p>${t}</p><footer><div class="av">${initiales(n)}</div><div><b>${n}</b><span>${d}</span></div></footer></article>`).join("");
-$$("[data-rv]").forEach(b => b.onclick = () => $("#rv").scrollBy({ left: b.dataset.rv * 380, behavior:"smooth" }));
+/* ---------- Changement de langue ---------- */
+function setLang(l){
+  lang = LANGUES.includes(l) ? l : "fr";
+  document.documentElement.lang = lang;
+  document.title = t("meta.title");
+  $('meta[name="description"]').content = t("meta.desc");
+  $$("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n));
+  $$("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  $$("[data-i18n-alt]").forEach(el => el.alt = t(el.dataset.i18nAlt));
+  $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  rendreTarifs(); rendreAvis(); rendreListes();
+  if (step === 4) recap();
+  if (step === 5 && derniere) confirmer(derniere);
+  try { localStorage.setItem("langue", lang); } catch(e) {}
+  const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+}
+$$("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
 
 /* ---------- Réservation ---------- */
 const form = $("#bk");
-let step = 1, type = "ville";
+let step = 1, type = "ville", derniere = null;
 
-// Listes déroulantes
-$("#destFixe").innerHTML = `<option value="">Choisir…</option>` + CONFIG.forfaits.map(f => `<option value="${f.id}">${f.nom} — ${euro(f.prix)}</option>`).join("");
 $("#pax").innerHTML = [1,2,3,4,5,6,7].map(n => `<option>${n}</option>`).join("");
 $("#bag").innerHTML = [0,1,2,3,4,5,6].map(n => `<option>${n}</option>`).join("");
 $("#bag").value = "1";
 const auj = new Date(); auj.setMinutes(auj.getMinutes() - auj.getTimezoneOffset());
 $("#date").min = auj.toISOString().slice(0,10);
 
-function setType(t){
-  type = t;
-  $$(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === t));
-  $("#f-dest-libre").hidden = t !== "ville";
-  $("#f-dest-fixe").hidden = t === "ville";
-  $("#f-vol").hidden = t === "ville";
+function setType(ty){
+  type = ty;
+  $$(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === ty));
+  $("#f-dest-libre").hidden = ty !== "ville";
+  $("#f-dest-fixe").hidden = ty === "ville";
+  $("#f-vol").hidden = ty === "ville";
 }
 $$(".seg button").forEach(b => b.onclick = () => setType(b.dataset.type));
 
@@ -652,12 +898,12 @@ $$("input,select", form).forEach(i => i.addEventListener("input", () => i.closes
 function resume(){
   const f = CONFIG.forfaits.find(x => x.id === $("#destFixe").value);
   const van = $("#veh").value === "van";
-  const dest = type === "ville" ? $("#dest").value.trim() : f.nom;
+  const dest = type === "ville" ? $("#dest").value.trim() : f.nom[lang];
   const d = new Date($("#date").value + "T" + $("#heure").value);
-  const quand = d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" }) + " à " + $("#heure").value.replace(":", " h ");
-  let prix, lbl;
-  if (type === "ville") { prix = "Au compteur"; lbl = "Tarif réglementé"; }
-  else { prix = euro(f.prix + (van ? CONFIG.supplementVan : 0)); lbl = "Prix fixe, bagages compris"; }
+  const quand = d.toLocaleDateString(loc(), { weekday:"long", day:"numeric", month:"long" }) + " " + t("js.at") + " " +
+                d.toLocaleTimeString(loc(), { hour:"2-digit", minute:"2-digit" });
+  const prix = type === "ville" ? t("js.meter") : euro(f.prix + (van ? CONFIG.supplementVan : 0));
+  const lbl  = type === "ville" ? t("js.meterLbl") : t("js.fixedLbl");
   return { dest, quand, prix, lbl, van };
 }
 function recap(){
@@ -665,12 +911,12 @@ function recap(){
   $("#estVal").textContent = r.prix;
   $("#estLbl").textContent = r.lbl;
   const lignes = [
-    ["Départ", $("#dep").value.trim()], ["Arrivée", r.dest], ["Quand", r.quand],
-    ["Passagers", `${$("#pax").value} · ${$("#bag").value} bagage(s) · ${r.van ? "Van" : "Berline"}`],
-    ["Contact", `${$("#nom").value.trim()} · ${$("#tel").value.trim()}`]
+    [t("r.dep"), $("#dep").value.trim()], [t("r.arr"), r.dest], [t("r.when"), r.quand],
+    [t("r.pax"), `${$("#pax").value} · ${$("#bag").value} ${t("js.bags")} · ${t(r.van ? "veh.van" : "veh.berline")}`],
+    [t("r.contact"), `${$("#nom").value.trim()} · ${$("#tel").value.trim()}`]
   ];
-  if (type !== "ville" && $("#vol").value.trim()) lignes.push(["Vol / train", $("#vol").value.trim()]);
-  $("#recap").innerHTML = lignes.map(([k,v]) => `<dt>${k}</dt><dd>${v.replace(/</g,"&lt;")}</dd>`).join("");
+  if (type !== "ville" && $("#vol").value.trim()) lignes.push([t("r.flight"), $("#vol").value.trim()]);
+  $("#recap").innerHTML = lignes.map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
 }
 function go(n){
   step = n;
@@ -681,16 +927,25 @@ function go(n){
 $$("[data-next]", form).forEach(b => b.onclick = () => { if (valider(step)) go(step + 1); });
 $$("[data-prev]", form).forEach(b => b.onclick = () => go(step - 1));
 
+function confirmer(ref){
+  const r = resume();
+  $("#ref").textContent = t("js.ref") + " " + ref;
+  const msg = `${t("wa.hello")} (${ref}).\n${t("r.dep")} : ${$("#dep").value.trim()}\n${t("r.arr")} : ${r.dest}\n${t("r.when")} : ${r.quand}\n${t("r.pax")} : ${$("#pax").value}, ${$("#bag").value} ${t("js.bags")}\n${$("#nom").value.trim()} — ${$("#tel").value.trim()}`;
+  $("#waLink").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+}
 form.onsubmit = e => {
   e.preventDefault();
-  const r = resume();
-  const ref = "TH-" + Math.random().toString(36).slice(2,7).toUpperCase();
-  $("#ref").textContent = "Référence " + ref;
-  const msg = `Bonjour, je souhaite réserver un taxi (réf. ${ref}).\nDépart : ${$("#dep").value.trim()}\nArrivée : ${r.dest}\nQuand : ${r.quand}\nPassagers : ${$("#pax").value}, bagages : ${$("#bag").value}\nNom : ${$("#nom").value.trim()} — ${$("#tel").value.trim()}`;
-  $("#waLink").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+  derniere = "TH-" + Math.random().toString(36).slice(2,7).toUpperCase();
+  confirmer(derniere);
   go(5);
 };
-$("#again").onclick = () => { form.reset(); setType("ville"); $("#bag").value = "1"; go(1); };
+$("#again").onclick = () => { form.reset(); derniere = null; setType("ville"); $("#bag").value = "1"; go(1); rendreListes(); };
+
+/* ---------- Langue initiale : ?lang= > choix mémorisé > langue du navigateur ---------- */
+let initiale = new URLSearchParams(location.search).get("lang");
+try { initiale = initiale || localStorage.getItem("langue"); } catch(e) {}
+initiale = initiale || (navigator.language || "").slice(0,2).toLowerCase();
+setLang(LANGUES.includes(initiale) ? initiale : CONFIG.langueParDefaut);
 </script>
 </body>
 </html>
