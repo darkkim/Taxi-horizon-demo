@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Maquette de démonstration : ne pas référencer dans les moteurs de recherche -->
 <meta name="robots" content="noindex, nofollow">
-<title>Taxi Horizon Lyon</title>
+<title>Taxi Horizon Den Haag</title>
 <meta name="description" content="">
 <link rel="alternate" hreflang="fr" href="?lang=fr">
 <link rel="alternate" hreflang="nl" href="?lang=nl">
@@ -511,9 +511,7 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
     </div>
     <div class="zgrid">
       <ul class="zlist">
-        <li data-i18n="zn.arr"></li><li>Villeurbanne</li><li>Vénissieux</li><li>Caluire-et-Cuire</li><li>Bron</li><li>Vaulx-en-Velin</li>
-        <li>Saint-Priest</li><li>Écully</li><li>Tassin</li><li>Oullins</li><li>Décines</li><li>Meyzieu</li>
-        <li>Rillieux-la-Pape</li><li>Sainte-Foy-lès-Lyon</li><li>Dardilly</li><li>Limonest</li><li>Colombier-Saugnieu</li><li>Givors</li>
+        <li data-i18n="zn.arr"></li><li>Scheveningen</li><li>Rijswijk</li><li>Voorburg</li><li>Leidschendam</li><li>Wassenaar</li><li>Delft</li><li>Zoetermeer</li><li>Kijkduin</li><li>Loosduinen</li><li>Ypenburg</li><li>Nootdorp</li><li>Pijnacker</li><li>Wateringen</li><li>Naaldwijk</li><li>Monster</li><li>Leiden</li><li>Rotterdam</li>
       </ul>
       <div class="contact">
         <h3 data-i18n="ct.h"></h3>
@@ -566,52 +564,53 @@ footer.foot{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 110p
 const CONFIG = {
   nom: "Horizon",
   nomComplet: "Taxi Horizon",
-  ville: "Lyon",
+  // Nom de la ville dans chaque langue
+  ville: { fr:"La Haye", nl:"Den Haag", en:"The Hague" },
   telAffiche: "06 12 34 56 78",
-  telIntl: "+33612345678",
-  whatsapp: "33612345678",
-  email: "contact@taxi-horizon.fr",
-  adresse: "Lyon 3e, 69003",
-  licence: "ADS-69-0000",
+  telIntl: "+31612345678",
+  whatsapp: "31612345678",
+  email: "contact@taxi-horizon.nl",
+  adresse: "Den Haag, 2511",
+  licence: "KIWA T-000000",
   chauffeur: "Karim",
   note: 4.9,
-  langueParDefaut: "fr",
+  langueParDefaut: "nl",
   // Destinations à prix fixe (depuis le centre-ville) — durée en minutes
   forfaits: [
-    { id:"lys",   min:30,  prix:65,  nom:{ fr:"Aéroport Lyon-Saint Exupéry", nl:"Luchthaven Lyon-Saint Exupéry", en:"Lyon-Saint Exupéry Airport" } },
-    { id:"pdieu", min:15,  prix:25,  nom:{ fr:"Gare de Lyon Part-Dieu",      nl:"Station Lyon Part-Dieu",        en:"Lyon Part-Dieu station" } },
-    { id:"perr",  min:15,  prix:25,  nom:{ fr:"Gare de Lyon Perrache",       nl:"Station Lyon Perrache",         en:"Lyon Perrache station" } },
-    { id:"tgv",   min:30,  prix:65,  nom:{ fr:"Gare TGV Saint-Exupéry",      nl:"TGV-station Saint-Exupéry",     en:"Saint-Exupéry TGV station" } },
-    { id:"gva",   min:105, prix:260, nom:{ fr:"Aéroport de Genève",          nl:"Luchthaven Genève",             en:"Geneva Airport" } },
-    { id:"gnb",   min:55,  prix:120, nom:{ fr:"Aéroport Grenoble-Isère",     nl:"Luchthaven Grenoble-Isère",     en:"Grenoble-Isère Airport" } }
+    { id:"ams", min:35,  prix:75,  nom:{ fr:"Aéroport d'Amsterdam-Schiphol", nl:"Schiphol Airport",            en:"Amsterdam Schiphol Airport" } },
+    { id:"rtm", min:25,  prix:45,  nom:{ fr:"Aéroport de Rotterdam-La Haye", nl:"Rotterdam The Hague Airport", en:"Rotterdam The Hague Airport" } },
+    { id:"ein", min:90,  prix:165, nom:{ fr:"Aéroport d'Eindhoven",          nl:"Eindhoven Airport",           en:"Eindhoven Airport" } },
+    { id:"bru", min:110, prix:225, nom:{ fr:"Aéroport de Bruxelles (Zaventem)", nl:"Brussels Airport (Zaventem)", en:"Brussels Airport (Zaventem)" } },
+    { id:"asd", min:50,  prix:95,  nom:{ fr:"Gare d'Amsterdam Centraal",     nl:"Amsterdam Centraal",          en:"Amsterdam Central Station" } },
+    { id:"rtd", min:30,  prix:45,  nom:{ fr:"Gare de Rotterdam Centraal",    nl:"Rotterdam Centraal",          en:"Rotterdam Central Station" } }
   ],
   supplementVan: 15,
   // Avis d'exemple pour la démo — [nom, ancienneté, unité, {texte par langue}]
   avis: [
     ["Sophie M.", 2, "day", {
-      fr:"Prise en charge à 4 h du matin pour Saint-Exupéry : chauffeur pile à l'heure, voiture impeccable. Parfait pour partir en vacances sereine.",
-      nl:"Om 4 uur 's ochtends opgehaald voor Saint-Exupéry: chauffeur precies op tijd, auto brandschoon. Perfect om ontspannen op vakantie te gaan.",
-      en:"Picked up at 4 a.m. for Saint-Exupéry: driver right on time, spotless car. A perfect, relaxed start to our holiday." }],
+      fr:"Prise en charge à 4 h du matin pour Schiphol : chauffeur pile à l'heure, voiture impeccable. Parfait pour partir en vacances sereine.",
+      nl:"Om 4 uur 's ochtends opgehaald voor Schiphol: chauffeur precies op tijd, auto brandschoon. Perfect om ontspannen op vakantie te gaan.",
+      en:"Picked up at 4 a.m. for Schiphol: driver right on time, spotless car. A perfect, relaxed start to our holiday." }],
     ["Thomas L.", 5, "day", {
-      fr:"J'utilise ce taxi chaque semaine pour mes rendez-vous professionnels. Ponctuel, discret, facture envoyée directement par e-mail.",
-      nl:"Ik gebruik deze taxi elke week voor zakelijke afspraken. Stipt, discreet en de factuur komt direct per e-mail.",
-      en:"I use this taxi every week for business meetings. Punctual, discreet, and the invoice arrives straight by email." }],
+      fr:"J'utilise ce taxi chaque semaine pour mes rendez-vous dans les ministères. Ponctuel, discret, facture envoyée directement par e-mail.",
+      nl:"Ik gebruik deze taxi elke week voor afspraken bij de ministeries. Stipt, discreet en de factuur komt direct per e-mail.",
+      en:"I use this taxi every week for meetings at the ministries. Punctual, discreet, and the invoice arrives straight by email." }],
     ["Nadia B.", 1, "week", {
-      fr:"Notre vol avait 2 heures de retard, le chauffeur nous attendait quand même à la sortie avec une pancarte. Très professionnel.",
-      nl:"Onze vlucht had 2 uur vertraging, maar de chauffeur stond ons toch op te wachten met een naambordje. Heel professioneel.",
-      en:"Our flight was 2 hours late, but the driver was still waiting for us at arrivals with a name sign. Very professional." }],
-    ["Jean-Pierre R.", 2, "week", {
-      fr:"Transport conventionné pour mes séances à l'hôpital Édouard-Herriot. Chauffeur patient et très aimable, je recommande.",
-      nl:"Ziekenvervoer naar mijn behandelingen in het Édouard-Herriot-ziekenhuis. Geduldige en heel vriendelijke chauffeur, een aanrader.",
-      en:"Medical transport to my sessions at Édouard-Herriot hospital. Patient, very kind driver. Highly recommended." }],
+      fr:"Notre vol avait 2 heures de retard, le chauffeur nous attendait quand même à Schiphol avec une pancarte. Très professionnel.",
+      nl:"Onze vlucht had 2 uur vertraging, maar de chauffeur stond ons op Schiphol toch op te wachten met een naambordje. Heel professioneel.",
+      en:"Our flight was 2 hours late, but the driver was still waiting for us at Schiphol with a name sign. Very professional." }],
+    ["Henk de J.", 2, "week", {
+      fr:"Transport médical pour mes séances au HMC Westeinde. Chauffeur patient et très aimable, je recommande.",
+      nl:"Ziekenvervoer naar mijn behandelingen in HMC Westeinde. Geduldige en heel vriendelijke chauffeur, een aanrader.",
+      en:"Medical transport to my sessions at HMC Westeinde. Patient, very kind driver. Highly recommended." }],
     ["Pieter de V.", 3, "week", {
-      fr:"Van spacieux pour 5 personnes et 6 valises vers Genève. Prix fixe respecté, trajet très agréable.",
-      nl:"Ruime taxibus voor 5 personen en 6 koffers naar Genève. Vaste prijs netjes nagekomen, heel prettige rit.",
-      en:"Spacious van for 5 people and 6 suitcases to Geneva. Fixed price honoured, a very pleasant trip." }],
+      fr:"Van spacieux pour 5 personnes et 6 valises vers l'aéroport de Bruxelles. Prix fixe respecté, trajet très agréable.",
+      nl:"Ruime taxibus voor 5 personen en 6 koffers naar Brussels Airport. Vaste prijs netjes nagekomen, heel prettige rit.",
+      en:"Spacious van for 5 people and 6 suitcases to Brussels Airport. Fixed price honoured, a very pleasant trip." }],
     ["Yassine K.", 1, "month", {
-      fr:"Commandé à la sortie d'un concert à la Halle Tony Garnier, taxi arrivé en 10 minutes. Top !",
-      nl:"Besteld na een concert in de Halle Tony Garnier, binnen 10 minuten stond de taxi er. Top!",
-      en:"Ordered after a concert at the Halle Tony Garnier, the taxi arrived within 10 minutes. Great!" }]
+      fr:"Commandé après une soirée à Scheveningen, taxi arrivé en 10 minutes. Top !",
+      nl:"Besteld na een avondje uit in Scheveningen, binnen 10 minuten stond de taxi er. Top!",
+      en:"Ordered after a night out in Scheveningen, the taxi arrived within 10 minutes. Great!" }]
   ]
 };
 
@@ -621,7 +620,7 @@ const CONFIG = {
    ========================================================= */
 const T = {
   "meta.title":[`{nomComplet} {ville} — Taxi 24h/24 & transferts aéroport`,`{nomComplet} {ville} — Taxi 24/7 & airport service`,`{nomComplet} {ville} — 24/7 taxi & airport transfers`],
-  "meta.desc":[`Taxi à {ville} et ses environs, 24h/24 et 7j/7. Transferts aéroport et gares à prix fixe. Réservation en ligne ou par téléphone.`,`Taxi in {ville} en omgeving, 24/7. Vaste prijzen naar luchthaven en station. Online reserveren of bellen.`,`Taxi in {ville} and the surrounding area, 24/7. Fixed-price airport and station transfers. Book online or by phone.`],
+  "meta.desc":[`Taxi à {ville} et ses environs, 24h/24 et 7j/7. Transferts vers Schiphol, Rotterdam et les gares à prix fixe. Réservation en ligne ou par téléphone.`,`Taxi in {ville} en omgeving, 24/7. Vaste prijzen naar Schiphol, Rotterdam en stations. Online reserveren of bellen.`,`Taxi in {ville} and the surrounding area, 24/7. Fixed-price transfers to Schiphol, Rotterdam and stations. Book online or by phone.`],
   "a.home":[`Accueil`,`Home`,`Home`],
   "a.nav":[`Navigation principale`,`Hoofdmenu`,`Main navigation`],
   "a.lang":[`Choix de la langue`,`Taalkeuze`,`Language`],
@@ -629,7 +628,7 @@ const T = {
   "a.type":[`Type de course`,`Soort rit`,`Ride type`],
   "a.prev":[`Avis précédents`,`Vorige reviews`,`Previous reviews`],
   "a.next":[`Avis suivants`,`Volgende reviews`,`Next reviews`],
-  "logo.sub":[`{ville} & agglomération`,`{ville} & omgeving`,`{ville} & surroundings`],
+  "logo.sub":[`{ville} & environs`,`{ville} & omgeving`,`{ville} & surroundings`],
   "nav.services":[`Services`,`Diensten`,`Services`],
   "nav.tarifs":[`Tarifs`,`Tarieven`,`Prices`],
   "nav.avis":[`Avis`,`Reviews`,`Reviews`],
@@ -637,7 +636,7 @@ const T = {
   "nav.contact":[`Contact`,`Contact`,`Contact`],
   "hero.eb":[`Taxi · Transferts aéroport & gares`,`Taxi · Luchthaven- & stationsvervoer`,`Taxi · Airport & station transfers`],
   "hero.h1":[`Votre taxi à {ville}. <em>Chaque trajet, avec attention.</em>`,`Uw taxi in {ville}. <em>Elke rit met aandacht.</em>`,`Your taxi in {ville}. <em>Every ride, with care.</em>`],
-  "hero.lead":[`D'un rendez-vous en ville à votre vol au départ de Saint-Exupéry : voyagez confortablement, avec un chauffeur attentif du départ jusqu'à l'arrivée.`,`Van een afspraak in de stad tot uw vlucht vanaf Saint-Exupéry: reis comfortabel, met een attente chauffeur van vertrek tot aankomst.`,`From a meeting in town to your flight from Saint-Exupéry: travel in comfort, with an attentive driver from pick-up to drop-off.`],
+  "hero.lead":[`D'un rendez-vous en ville à votre vol au départ de Schiphol : voyagez confortablement, avec un chauffeur attentif du départ jusqu'à l'arrivée.`,`Van een afspraak in de stad tot uw vlucht vanaf Schiphol: reis comfortabel, met een attente chauffeur van vertrek tot aankomst.`,`From a meeting in town to your flight from Schiphol: travel in comfort, with an attentive driver from pick-up to drop-off.`],
   "hero.call":[`Appeler un taxi`,`Bel direct een taxi`,`Call a taxi`],
   "hero.book":[`Réserver en ligne`,`Online reserveren`,`Book online`],
   "chip1":[`24h/24 · 7j/7`,`24/7 bereikbaar`,`Available 24/7`],
@@ -652,7 +651,7 @@ const T = {
   "bk.ville":[`Course en ville`,`Rit in de stad`,`City ride`],
   "bk.transfert":[`Aéroport / gare`,`Luchthaven / station`,`Airport / station`],
   "bk.dep":[`Adresse de prise en charge`,`Ophaaladres`,`Pick-up address`],
-  "ph.dep":[`Ex. 12 rue de la République, Lyon 2e`,`Bijv. 12 rue de la République, Lyon`,`E.g. 12 rue de la République, Lyon`],
+  "ph.dep":[`Ex. Spui 70, La Haye`,`Bijv. Spui 70, Den Haag`,`E.g. Spui 70, The Hague`],
   "err.dep":[`Indiquez l'adresse de départ.`,`Vul het ophaaladres in.`,`Please enter the pick-up address.`],
   "bk.dest":[`Destination`,`Bestemming`,`Destination`],
   "ph.dest":[`Adresse, hôtel, hôpital…`,`Adres, hotel, ziekenhuis…`,`Address, hotel, hospital…`],
@@ -670,12 +669,12 @@ const T = {
   "veh.berline":[`Berline`,`Personenauto`,`Sedan`],
   "veh.van":[`Van (7 places)`,`Taxibus (7 pers.)`,`Van (7 seats)`],
   "bk.vol":[`N° de vol ou de train (facultatif)`,`Vlucht- of treinnummer (optioneel)`,`Flight or train number (optional)`],
-  "ph.vol":[`Ex. AF7643 — nous suivons les retards`,`Bijv. KL1415 — wij volgen vertragingen`,`E.g. BA362 — we track delays`],
+  "ph.vol":[`Ex. KL1234 — nous suivons les retards`,`Bijv. KL1234 — wij volgen vertragingen`,`E.g. KL1234 — we track delays`],
   "bk.back":[`Retour`,`Terug`,`Back`],
   "bk.nom":[`Nom complet`,`Volledige naam`,`Full name`],
   "err.nom":[`Indiquez votre nom.`,`Vul uw naam in.`,`Please enter your name.`],
   "bk.tel":[`Téléphone`,`Telefoon`,`Phone`],
-  "ph.tel":[`06 12 34 56 78`,`+31 6 12345678`,`+44 7700 900123`],
+  "ph.tel":[`+31 6 12 34 56 78`,`06 12345678`,`+31 6 12345678`],
   "err.tel":[`Numéro de téléphone invalide.`,`Ongeldig telefoonnummer.`,`Invalid phone number.`],
   "bk.email":[`E-mail (facultatif)`,`E-mail (optioneel)`,`Email (optional)`],
   "err.email":[`Adresse e-mail invalide.`,`Ongeldig e-mailadres.`,`Invalid email address.`],
@@ -707,7 +706,7 @@ const T = {
   "t1b":[`Chez nous à {ville}`,`Thuis in {ville}`,`At home in {ville}`],
   "t1s":[`La ville et toute l'agglomération`,`De stad en de hele regio`,`The city and the whole area`],
   "t2b":[`Aéroport & gares`,`Luchthaven & stations`,`Airport & stations`],
-  "t2s":[`Saint-Exupéry, Part-Dieu, Perrache`,`Saint-Exupéry, Part-Dieu, Perrache`,`Saint-Exupéry, Part-Dieu, Perrache`],
+  "t2s":[`Schiphol, Rotterdam, Bruxelles`,`Schiphol, Rotterdam, Brussel`,`Schiphol, Rotterdam, Brussels`],
   "t3b":[`Accueil personnalisé`,`Persoonlijke aandacht`,`Personal service`],
   "t3s":[`Particuliers et professionnels`,`Zakelijk en particulier`,`Private and business clients`],
   "t4b":[`Paiement simple`,`Eenvoudig betalen`,`Easy payment`],
@@ -719,30 +718,30 @@ const T = {
   "alt.ville":[`Taxi circulant en ville au crépuscule`,`Taxi in de stad bij schemering`,`Taxi driving through the city at dusk`],
   "alt.aero":[`Voyageurs avec bagages dans un terminal d'aéroport`,`Reizigers met koffers in een luchthaventerminal`,`Travellers with luggage in an airport terminal`],
   "alt.berline":[`Berline noire dans une rue de nuit`,`Zwarte auto in een straat bij nacht`,`Black car on a street at night`],
-  "c1.eb":[`{ville} & alentours`,`{ville} & omgeving`,`{ville} & surroundings`],
+  "c1.eb":[`{ville} & environs`,`{ville} & omgeving`,`{ville} & surroundings`],
   "c1.h":[`Taxi immédiat`,`Direct een taxi`,`Taxi on demand`],
   "c1.p":[`Pour aller au travail, à un dîner ou rentrer chez vous. Un appel et votre taxi est en route, partout dans l'agglomération.`,`Naar uw werk, een diner of weer naar huis. Eén telefoontje en uw taxi is onderweg, overal in de regio.`,`To work, to dinner or back home. One call and your taxi is on its way, anywhere in the area.`],
   "c1.more":[`Commander un taxi`,`Taxi bestellen`,`Order a taxi`],
-  "c2.eb":[`Saint-Exupéry · Gares · Genève`,`Saint-Exupéry · Stations · Genève`,`Saint-Exupéry · Stations · Geneva`],
+  "c2.eb":[`Schiphol · Rotterdam · Bruxelles`,`Schiphol · Rotterdam · Brussel`,`Schiphol · Rotterdam · Brussels`],
   "c2.h":[`Transferts aéroport`,`Airport service`,`Airport transfers`],
   "c2.p":[`Un début et une fin de voyage sans stress. Prix fixe annoncé à l'avance, suivi de votre vol, aide aux bagages.`,`Een ontspannen begin en einde van uw reis. Vaste prijs vooraf, wij volgen uw vlucht en helpen met de koffers.`,`A stress-free start and end to your trip. Fixed price in advance, flight tracking and help with your luggage.`],
   "c2.more":[`Réserver un transfert`,`Rit naar de luchthaven plannen`,`Book a transfer`],
   "l1.h":[`Transport professionnel`,`Zakelijk vervoer`,`Business travel`],
-  "l1.p":[`Rendez-vous clients, séminaires, salons à Eurexpo. Compte entreprise et facturation mensuelle sur demande.`,`Klantafspraken, seminars en beurzen in Eurexpo. Zakelijk account en maandfactuur op aanvraag.`,`Client meetings, seminars and trade fairs at Eurexpo. Business accounts and monthly invoicing on request.`],
-  "l2.h":[`Taxi conventionné`,`Ziekenvervoer`,`Medical transport`],
-  "l2.p":[`Transport assis de patients vers hôpitaux et cliniques, pris en charge par l'Assurance Maladie sur prescription médicale.`,`Zittend vervoer van patiënten naar ziekenhuizen en klinieken, vergoed door de Franse zorgverzekering op medisch voorschrift.`,`Seated patient transport to hospitals and clinics, covered by French health insurance with a medical prescription.`],
+  "l1.p":[`Ministères, ambassades, congrès au World Forum. Compte entreprise et facturation mensuelle sur demande.`,`Ministeries, ambassades en congressen in het World Forum. Zakelijk account en maandfactuur op aanvraag.`,`Ministries, embassies and conferences at the World Forum. Business accounts and monthly invoicing on request.`],
+  "l2.h":[`Transport médical`,`Zittend ziekenvervoer`,`Medical transport`],
+  "l2.p":[`Transport assis de patients vers hôpitaux et cliniques, souvent remboursé par votre assurance santé.`,`Zittend vervoer van patiënten naar ziekenhuizen en klinieken, vaak vergoed door uw zorgverzekeraar.`,`Seated patient transport to hospitals and clinics, often covered by your health insurer.`],
   "l3.h":[`Longues distances`,`Lange afstanden`,`Long distance`],
-  "l3.p":[`Grenoble, Annecy, Genève, stations de ski ou Paris : un forfait clair, sans compteur qui tourne.`,`Grenoble, Annecy, Genève, wintersportplaatsen of Parijs: één duidelijke vaste prijs, zonder lopende meter.`,`Grenoble, Annecy, Geneva, ski resorts or Paris: one clear fixed price, no running meter.`],
+  "l3.p":[`Amsterdam, Bruxelles, Anvers, Düsseldorf ou Paris : un forfait clair, sans compteur qui tourne.`,`Amsterdam, Brussel, Antwerpen, Düsseldorf of Parijs: één duidelijke vaste prijs, zonder lopende meter.`,`Amsterdam, Brussels, Antwerp, Düsseldorf or Paris: one clear fixed price, no running meter.`],
   "l4.h":[`Groupes & familles`,`Groepen & gezinnen`,`Groups & families`],
   "l4.p":[`Van jusqu'à 7 passagers avec grand coffre, sièges enfants disponibles sur demande.`,`Taxibus tot 7 personen met grote kofferruimte, kinderzitjes op aanvraag.`,`Van for up to 7 passengers with a large boot, child seats on request.`],
   "tf.eb":[`Prix fixes, sans surprise`,`Vaste prijzen, geen verrassingen`,`Fixed prices, no surprises`],
   "tf.h2":[`Le prix annoncé est le prix payé.`,`De afgesproken prijs is wat u betaalt.`,`The price quoted is the price you pay.`],
-  "tf.p":[`Pour les aéroports et les gares, le tarif est forfaitaire depuis {ville} intra-muros, de jour comme de nuit, bagages compris.`,`Naar luchthavens en stations rijden wij voor een vaste prijs vanuit het centrum van {ville}, dag en nacht, inclusief bagage.`,`For airports and stations, fares are fixed from central {ville}, day and night, luggage included.`],
+  "tf.p":[`Pour les aéroports et les gares, le tarif est forfaitaire depuis le centre de {ville}, de jour comme de nuit, bagages compris.`,`Naar luchthavens en stations rijden wij voor een vaste prijs vanuit het centrum van {ville}, dag en nacht, inclusief bagage.`,`For airports and stations, fares are fixed from central {ville}, day and night, luggage included.`],
   "tf.th1":[`Trajet depuis {ville}`,`Rit vanuit {ville}`,`Ride from {ville}`],
   "tf.th2":[`Durée moyenne`,`Gemiddelde reistijd`,`Average time`],
   "tf.th3":[`À partir de`,`Vanaf`,`From`],
   "tf.book":[`Réserver`,`Reserveren`,`Book`],
-  "tf.note":[`Tarifs indicatifs pour une berline jusqu'à 4 passagers. Supplément van : +{van}. Les courses en ville sont facturées au compteur selon le tarif préfectoral en vigueur.`,`Indicatieve tarieven voor een personenauto tot 4 passagiers. Toeslag taxibus: +{van}. Ritten in de stad worden afgerekend op de meter volgens het geldende officiële tarief.`,`Indicative fares for a sedan with up to 4 passengers. Van supplement: +{van}. City rides are charged on the meter at the official regulated rate.`],
+  "tf.note":[`Tarifs indicatifs pour une berline jusqu'à 4 passagers. Supplément van : +{van}. Les courses en ville sont facturées au compteur, dans la limite du tarif maximum officiel.`,`Indicatieve tarieven voor een personenauto tot 4 passagiers. Toeslag taxibus: +{van}. Ritten in de stad worden afgerekend op de meter, binnen het officiële maximumtarief.`,`Indicative fares for a sedan with up to 4 passengers. Van supplement: +{van}. City rides are charged on the meter, within the official maximum rate.`],
   "ab.eb":[`Votre chauffeur à votre service`,`Uw chauffeur tot uw dienst`,`Your driver at your service`],
   "ab.h2":[`Un chauffeur qui connaît la ville par cœur.`,`Een chauffeur die de stad op zijn duimpje kent.`,`A driver who knows the city inside out.`],
   "ab.p1":[`Chez <strong>{nomComplet}</strong>, un taxi est toujours prêt pour vous, que vous ayez besoin d'une berline ou d'un van pour un groupe. Nos chauffeurs connaissent {ville} dans ses moindres rues et choisissent toujours l'itinéraire le plus rapide.`,`Bij <strong>{nomComplet}</strong> staat er altijd een taxi voor u klaar, of u nu een personenauto nodig hebt of een busje voor een groep. Onze chauffeurs kennen {ville} door en door en kiezen altijd de snelste route.`,`At <strong>{nomComplet}</strong>, a taxi is always ready for you, whether you need a sedan or a van for a group. Our drivers know every street in {ville} and always take the fastest route.`],
@@ -759,24 +758,24 @@ const T = {
   "q2":[`Que se passe-t-il si mon vol a du retard ?`,`Wat als mijn vlucht vertraging heeft?`,`What if my flight is delayed?`],
   "a2":[`Indiquez votre numéro de vol lors de la réservation : nous suivons votre arrivée en temps réel et adaptons l'heure de prise en charge, sans frais d'attente supplémentaires.`,`Vermeld uw vluchtnummer bij het reserveren: wij volgen uw aankomst live en passen de ophaaltijd aan, zonder extra wachtkosten.`,`Add your flight number when booking: we track your arrival in real time and adjust the pick-up time, with no extra waiting charges.`],
   "q3":[`Quels moyens de paiement acceptez-vous ?`,`Hoe kan ik betalen?`,`Which payment methods do you accept?`],
-  "a3":[`Carte bancaire (y compris sans contact), espèces, et virement ou facture mensuelle pour les comptes professionnels.`,`Met pin of creditcard (ook contactloos), contant, of via overboeking en maandfactuur voor zakelijke klanten.`,`Debit or credit card (including contactless), cash, or bank transfer and monthly invoicing for business accounts.`],
+  "a3":[`Par carte (y compris sans contact), en espèces, ou par virement et facture mensuelle pour les comptes professionnels.`,`Met pin of creditcard (ook contactloos), contant, of via overboeking en maandfactuur voor zakelijke klanten.`,`Debit or credit card (including contactless), cash, or bank transfer and monthly invoicing for business accounts.`],
   "q4":[`Puis-je voyager avec des enfants ou un animal ?`,`Kan ik reizen met kinderen of een huisdier?`,`Can I travel with children or a pet?`],
   "a4":[`Oui. Des sièges enfants et rehausseurs sont disponibles gratuitement sur demande. Les animaux de compagnie sont acceptés en sac ou en caisse de transport.`,`Ja. Kinderzitjes en zittingverhogers zijn gratis op aanvraag beschikbaar. Huisdieren zijn welkom in een tas of reismand.`,`Yes. Child seats and booster seats are available free of charge on request. Pets are welcome in a bag or carrier.`],
-  "q5":[`Le taxi est-il conventionné par la CPAM ?`,`Verzorgen jullie ook ziekenvervoer?`,`Do you offer approved medical transport?`],
-  "a5":[`Oui, nous réalisons le transport assis de patients pris en charge par l'Assurance Maladie. Munissez-vous de votre prescription médicale de transport et de votre carte Vitale.`,`Ja, wij verzorgen zittend ziekenvervoer dat door de Franse zorgverzekering (Assurance Maladie) wordt vergoed. Neem uw medisch vervoersvoorschrift en uw carte Vitale mee.`,`Yes, we provide seated patient transport covered by French health insurance (Assurance Maladie). Please bring your medical transport prescription and your carte Vitale.`],
+  "q5":[`Le transport médical est-il remboursé ?`,`Wordt ziekenvervoer vergoed?`,`Is medical transport reimbursed?`],
+  "a5":[`Dans de nombreux cas, oui : le transport assis de patients est pris en charge par votre assurance santé selon votre contrat. Demandez l'accord de votre assureur à l'avance, nous nous occupons du reste.`,`In veel gevallen wel: zittend ziekenvervoer wordt afhankelijk van uw polis vergoed door uw zorgverzekeraar. Vraag vooraf toestemming aan bij uw verzekeraar, wij regelen de rest.`,`In many cases, yes: seated patient transport is covered by your health insurer, depending on your policy. Ask your insurer for approval in advance and we'll take care of the rest.`],
   "zn.eb":[`Zone desservie`,`Werkgebied`,`Service area`],
-  "zn.h2":[`{ville} et toute la métropole.`,`{ville} en de hele regio.`,`{ville} and the whole metro area.`],
-  "zn.p":[`Nous prenons en charge partout dans le Grand {ville}, et nous allons où vous le souhaitez en France et en Suisse.`,`Wij halen u overal in de regio {ville} op en rijden u waar u maar wilt in Frankrijk en Zwitserland.`,`We pick you up anywhere in Greater {ville} and drive you wherever you like in France and Switzerland.`],
-  "zn.arr":[`{ville} 1er – 9e`,`{ville} 1e – 9e arr.`,`{ville} 1st – 9th`],
+  "zn.h2":[`{ville} et toute la région.`,`{ville} en de hele regio.`,`{ville} and the whole region.`],
+  "zn.p":[`Nous prenons en charge partout dans la région de {ville}, et nous allons où vous le souhaitez aux Pays-Bas, en Belgique et en Allemagne.`,`Wij halen u overal in de regio {ville} op en rijden u waar u maar wilt in Nederland, België en Duitsland.`,`We pick you up anywhere in the {ville} region and drive you wherever you like in the Netherlands, Belgium and Germany.`],
+  "zn.arr":[`Centre de {ville}`,`{ville} Centrum`,`{ville} city centre`],
   "ct.h":[`Nous joindre`,`Contact opnemen`,`Get in touch`],
   "ct.tel":[`Téléphone · 24h/24`,`Telefoon · 24/7`,`Phone · 24/7`],
   "ct.wab":[`Écrire un message`,`Stuur een bericht`,`Send a message`],
   "ct.addr":[`Adresse`,`Adres`,`Address`],
   "fn.eb":[`Votre trajet commence ici`,`Uw rit begint hier`,`Your ride starts here`],
   "fn.h2":[`Où allons-nous aujourd'hui ?`,`Waar gaat uw volgende rit naartoe?`,`Where are we going today?`],
-  "ft.p":[`Taxi, transferts aéroport et gares, transport professionnel et conventionné à {ville} et dans la métropole.`,`Taxi, luchthaven- en stationsvervoer, zakelijk vervoer en ziekenvervoer in {ville} en omgeving.`,`Taxi, airport and station transfers, business and medical transport in {ville} and the surrounding area.`],
+  "ft.p":[`Taxi, transferts aéroport et gares, transport professionnel et médical à {ville} et dans la région.`,`Taxi, luchthaven- en stationsvervoer, zakelijk vervoer en ziekenvervoer in {ville} en omgeving.`,`Taxi, airport and station transfers, business and medical transport in {ville} and the surrounding region.`],
   "ft.l1":[`Taxi en ville`,`Taxi in de stad`,`City taxi`],
-  "ft.lic":[`Licence n°`,`Vergunning nr.`,`Licence no.`],
+  "ft.lic":[`Licence`,`Vergunning`,`Licence`],
   "ft.legal":[`Mentions légales`,`Juridische informatie`,`Legal notice`],
   "ft.priv":[`Confidentialité`,`Privacy`,`Privacy`],
   "mb.call":[`Appeler`,`Bellen`,`Call`],
@@ -795,7 +794,7 @@ const euro = n => new Intl.NumberFormat(loc(), { style:"currency", currency:"EUR
 const t = k => {
   const v = T[k]; if (!v) return k;
   return v[LANGUES.indexOf(lang)]
-    .replaceAll("{ville}", CONFIG.ville).replaceAll("{nomComplet}", CONFIG.nomComplet)
+    .replaceAll("{ville}", typeof CONFIG.ville === "object" ? CONFIG.ville[lang] : CONFIG.ville).replaceAll("{nomComplet}", CONFIG.nomComplet)
     .replaceAll("{chauffeur}", CONFIG.chauffeur).replaceAll("{van}", euro(CONFIG.supplementVan));
 };
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
